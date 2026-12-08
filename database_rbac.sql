@@ -37,8 +37,9 @@ INSERT INTO menus (id, title, url, icon, is_active) VALUES
 (1, 'Dashboard', 'dashboard', 'ni ni-tv-2 text-primary', 1),
 (2, 'Manajemen Role', 'roles', 'ni ni-key-25 text-info', 1),
 (3, 'Manajemen User', 'users', 'ni ni-circle-08 text-warning', 1),
-(4, 'Profil Saya', 'profile', 'ni ni-single-02 text-dark', 1);
+(4, 'Profil Saya', 'profile', 'ni ni-single-02 text-dark', 1),
+(5, 'Manajemen Menu', 'menus', 'ni ni-bullet-list-67 text-success', 1);
 
 INSERT INTO role_access_menu (role_id, menu_id) VALUES
-(1, 1), (1, 2), (1, 3), (1, 4),
+(1, 1), (1, 2), (1, 3), (1, 4), (1, 5),
 (2, 1), (2, 4);

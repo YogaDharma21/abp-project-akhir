@@ -33,7 +33,7 @@
             <td class="text-center">
               <a href="<?= base_url('users/edit/'.$u['id']); ?>" class="btn btn-xs bg-gradient-warning mb-0">Edit</a>
               <?php if ($u['id'] != $this->session->userdata('user_id')): ?>
-                <a href="<?= base_url('users/delete/'.$u['id']); ?>" onclick="return confirm('Hapus user ini?')" class="btn btn-xs bg-gradient-danger mb-0">Hapus</a>
+                <a href="<?= base_url('users/delete/'.$u['id']); ?>" data-confirm="Hapus user ini?" class="btn btn-xs bg-gradient-danger mb-0 btn-delete">Hapus</a>
               <?php endif; ?>
             </td>
           </tr>

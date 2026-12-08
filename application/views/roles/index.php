@@ -40,7 +40,7 @@
                 <a href="<?= base_url('roles/access/'.$r['id']); ?>" class="btn btn-xs bg-gradient-info mb-0">Hak Akses</a>
                 <a href="<?= base_url('roles/index/'.$r['id']); ?>" class="btn btn-xs bg-gradient-warning mb-0">Edit</a>
                 <?php if ($r['id'] != 1): ?>
-                  <a href="<?= base_url('roles/delete/'.$r['id']); ?>" onclick="return confirm('Hapus role ini?')" class="btn btn-xs bg-gradient-danger mb-0">Hapus</a>
+                  <a href="<?= base_url('roles/delete/'.$r['id']); ?>" data-confirm="Hapus role ini?" class="btn btn-xs bg-gradient-danger mb-0 btn-delete">Hapus</a>
                 <?php endif; ?>
               </td>
             </tr>
