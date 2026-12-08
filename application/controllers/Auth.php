@@ -21,6 +21,10 @@ class Auth extends CI_Controller {
   private function _login() {
     $user = $this->Auth_model->get_user($this->input->post('email', TRUE));
     if ($user && password_verify($this->input->post('password'), $user['password'])) {
+      if ($user['is_active'] == 0) {
+        $this->session->set_flashdata('error', 'Akun Anda sedang dinonaktifkan oleh Administrator');
+        redirect('auth');
+      }
       $this->session->set_userdata([
         'user_id' => $user['id'],
         'name'    => $user['name'],
