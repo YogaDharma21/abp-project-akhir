@@ -33,6 +33,7 @@ class Auth extends CI_Controller {
     redirect('auth');
   }
 
+  /* Dinonaktifkan demi keamanan setelah seeding awal (Bab 7.1)
   public function seed() {
     $this->db->insert_batch('users', [
       ['name' => 'Super Admin', 'email' => 'admin@mail.com',
@@ -42,6 +43,7 @@ class Auth extends CI_Controller {
     ]);
     echo 'Akun demo berhasil dibuat!';
   }
+  */
 
   public function logout() {
     $this->session->sess_destroy();
