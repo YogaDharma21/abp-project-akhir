@@ -1,5 +1,5 @@
 <?php if ($this->session->flashdata('success')): ?>
-  <div class="alert alert-success text-white text-sm"><?= $this->session->flashdata('success'); ?></div>
+  <div class="alert alert-success text-sm"><?= $this->session->flashdata('success'); ?></div>
 <?php endif; ?>
 <div class="row">
   <div class="col-md-4">
@@ -13,7 +13,7 @@
             <label class="form-control-label">Nama Role</label>
             <input type="text" name="role_name" class="form-control" value="<?= $edit_role['role_name'] ?? ''; ?>" required>
           </div>
-          <button type="submit" class="btn bg-gradient-primary btn-sm w-100">Simpan</button>
+          <button type="submit" class="btn btn-dark btn-sm w-100">Simpan</button>
           <?php if ($edit_role): ?>
             <a href="<?= base_url('roles'); ?>" class="btn btn-outline-secondary btn-sm w-100 mt-2">Batal</a>
           <?php endif; ?>
@@ -35,12 +35,12 @@
           <tbody>
             <?php foreach ($roles as $r): ?>
             <tr>
-              <td class="ps-4 text-sm font-weight-bold"><?= $r['role_name']; ?></td>
+              <td class="ps-4 text-sm font-weight-bold text-dark"><?= $r['role_name']; ?></td>
               <td class="text-center">
-                <a href="<?= base_url('roles/access/'.$r['id']); ?>" class="btn btn-xs bg-gradient-info mb-0">Hak Akses</a>
-                <a href="<?= base_url('roles/index/'.$r['id']); ?>" class="btn btn-xs bg-gradient-warning mb-0">Edit</a>
+                <a href="<?= base_url('roles/access/'.$r['id']); ?>" class="btn btn-xs btn-dark mb-0">Hak Akses</a>
+                <a href="<?= base_url('roles/index/'.$r['id']); ?>" class="btn btn-xs btn-outline-dark mb-0">Edit</a>
                 <?php if ($r['id'] != 1): ?>
-                  <a href="<?= base_url('roles/delete/'.$r['id']); ?>" data-confirm="Hapus role ini?" class="btn btn-xs bg-gradient-danger mb-0 btn-delete">Hapus</a>
+                  <a href="<?= base_url('roles/delete/'.$r['id']); ?>" data-confirm="Hapus role ini?" class="btn btn-xs btn-outline-secondary mb-0 btn-delete">Hapus</a>
                 <?php endif; ?>
               </td>
             </tr>

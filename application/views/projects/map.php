@@ -37,8 +37,8 @@ foreach ($tasks as $t) {
   }
   .gantt-canvas {
     position: relative;
-    background: #f8f9fa;
-    border: 1px solid #e9ecef;
+    background: #fafafa;
+    border: 1px solid #e5e7eb;
     border-radius: 0.75rem;
     overflow: hidden;
   }
@@ -50,7 +50,7 @@ foreach ($tasks as $t) {
   }
   .gantt-grid-col {
     flex: 1 0 0;
-    border-right: 1px dashed #dee2e6;
+    border-right: 1px dashed #e5e7eb;
   }
   .gantt-grid-col:last-child {
     border-right: 0;
@@ -72,21 +72,21 @@ foreach ($tasks as $t) {
     height: 36px;
     border-radius: 0.6rem;
     background: #ffffff;
-    border: 1px solid #e9ecef;
-    box-shadow: 0 3px 10px rgba(50, 50, 93, 0.08);
+    border: 1px solid #d4d4d8;
+    box-shadow: 0 2px 6px rgba(17, 17, 17, 0.05);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
     padding: 0 10px 0 13px;
     text-decoration: none;
-    color: #344767;
+    color: #111111;
     transition: border-color 0.15s ease, transform 0.15s ease;
   }
   .gantt-bar:hover {
-    border-color: #5e72e4;
+    border-color: #111111;
     transform: translateY(-1px);
-    color: #344767;
+    color: #111111;
   }
   .gantt-stripe {
     position: absolute;
@@ -107,7 +107,7 @@ foreach ($tasks as $t) {
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: linear-gradient(310deg, #5e72e4 0%, #825ee4 100%);
+    background: #111111;
     color: #ffffff;
     font-size: 0.625rem;
     font-weight: 700;
@@ -124,7 +124,7 @@ foreach ($tasks as $t) {
     height: 34px;
     display: flex;
     background: #ffffff;
-    border-top: 1px solid #e9ecef;
+    border-top: 1px solid #e5e7eb;
   }
   .gantt-tick {
     flex: 1 0 0;
@@ -133,8 +133,8 @@ foreach ($tasks as $t) {
     padding-left: 8px;
     font-size: 0.6875rem;
     font-weight: 600;
-    color: #8392ab;
-    border-right: 1px solid #f1f3f5;
+    color: #71717a;
+    border-right: 1px solid #f4f4f5;
     white-space: nowrap;
     overflow: hidden;
   }
@@ -166,7 +166,7 @@ foreach ($tasks as $t) {
       </select>
       <?php endif; ?>
       <a href="<?= base_url('projects'); ?>" class="btn btn-sm btn-outline-secondary mb-0">Daftar Proyek</a>
-      <a href="<?= base_url('projects/board/' . (int) $project['id']); ?>" class="btn btn-sm bg-gradient-primary mb-0">Kanban Board</a>
+      <a href="<?= base_url('projects/board/' . (int) $project['id']); ?>" class="btn btn-sm btn-dark mb-0">Kanban Board</a>
     </div>
   </div>
 </div>
@@ -179,10 +179,10 @@ foreach ($tasks as $t) {
     </div>
 
     <div class="btn-group btn-group-sm" role="group" aria-label="Skala Timeline" id="scaleSwitcher">
-      <button type="button" class="btn btn-outline-primary mb-0" data-scale="Hours">Hours</button>
-      <button type="button" class="btn btn-outline-primary mb-0" data-scale="Day">Day</button>
-      <button type="button" class="btn btn-primary mb-0 active" data-scale="Week">Week</button>
-      <button type="button" class="btn btn-outline-primary mb-0" data-scale="Month">Month</button>
+      <button type="button" class="btn btn-outline-dark mb-0" data-scale="Hours">Hours</button>
+      <button type="button" class="btn btn-outline-dark mb-0" data-scale="Day">Day</button>
+      <button type="button" class="btn btn-dark mb-0 active" data-scale="Week">Week</button>
+      <button type="button" class="btn btn-outline-dark mb-0" data-scale="Month">Month</button>
     </div>
   </div>
 
@@ -191,7 +191,7 @@ foreach ($tasks as $t) {
       <div class="text-center py-5 border border-dashed rounded">
         <h6 class="mb-1">Belum ada tugas pada proyek ini</h6>
         <p class="text-xs text-secondary mb-3">Tambahkan tugas di Kanban Board untuk melihat peta timeline dan dependensi.</p>
-        <a href="<?= base_url('projects/board/' . (int) $project['id']); ?>" class="btn btn-sm bg-gradient-primary mb-0">Buka Kanban Board</a>
+        <a href="<?= base_url('projects/board/' . (int) $project['id']); ?>" class="btn btn-sm btn-dark mb-0">Buka Kanban Board</a>
       </div>
     <?php else: ?>
       <div class="gantt-scroll" id="ganttScroll">
@@ -227,29 +227,29 @@ foreach ($tasks as $t) {
       $coords[] = $pt['x'] . ',' . $y;
     }
     $poly_points  = implode(' ', $coords);
-    $spark_color  = ($done >= $not_done) ? '#2dce89' : '#5e72e4';
+    $spark_color  = ($done >= $not_done) ? '#111111' : '#71717a';
     $pct          = $total > 0 ? round(($done / $total) * 100) : 0;
   ?>
   <div class="col-xl-4 col-md-6">
     <div class="card shadow-sm h-100">
       <div class="card-body d-flex flex-column">
         <div class="d-flex justify-content-between align-items-center mb-3">
-          <h6 class="font-weight-bolder mb-0"><?= $esc($div['name']); ?></h6>
-          <span class="badge bg-gradient-primary"><?= $members; ?> Anggota</span>
+          <h6 class="font-weight-bolder mb-0 text-dark"><?= $esc($div['name']); ?></h6>
+          <span class="badge bg-dark text-white"><?= $members; ?> Anggota</span>
         </div>
 
         <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
           <div class="d-flex flex-column gap-2">
             <div class="d-flex align-items-center gap-2">
-              <span class="badge bg-gradient-secondary" style="min-width: 34px;"><?= $not_done; ?></span>
+              <span class="badge bg-light text-dark border" style="min-width: 34px;"><?= $not_done; ?></span>
               <span class="text-xs text-dark font-weight-bold">Belum Mulai</span>
             </div>
             <div class="d-flex align-items-center gap-2">
-              <span class="badge bg-gradient-info" style="min-width: 34px;"><?= $in_progress; ?></span>
+              <span class="badge bg-light text-dark border" style="min-width: 34px;"><?= $in_progress; ?></span>
               <span class="text-xs text-dark font-weight-bold">Dikerjakan</span>
             </div>
             <div class="d-flex align-items-center gap-2">
-              <span class="badge bg-gradient-success" style="min-width: 34px;"><?= $done; ?></span>
+              <span class="badge bg-dark text-white" style="min-width: 34px;"><?= $done; ?></span>
               <span class="text-xs text-dark font-weight-bold">Selesai</span>
             </div>
           </div>
@@ -269,7 +269,7 @@ foreach ($tasks as $t) {
             <span class="font-weight-bold text-dark"><?= $pct; ?>%</span>
           </div>
           <div class="progress" style="height: 6px;">
-            <div class="progress-bar bg-gradient-success" role="progressbar" style="width: <?= $pct; ?>%;" aria-valuenow="<?= $pct; ?>" aria-valuemin="0" aria-valuemax="100"></div>
+            <div class="progress-bar" role="progressbar" style="width: <?= $pct; ?>%;" aria-valuenow="<?= $pct; ?>" aria-valuemin="0" aria-valuemax="100"></div>
           </div>
         </div>
       </div>
@@ -297,10 +297,10 @@ document.addEventListener('DOMContentLoaded', function () {
   var currentScale = 'Week';
   var monthNames   = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
   var statusColors = {
-    done: '#2dce89',
-    in_progress: '#11cdef',
-    todo: '#fb6340',
-    backlog: '#8392ab'
+    done: '#111111',
+    in_progress: '#3f3f46',
+    todo: '#71717a',
+    backlog: '#d4d4d8'
   };
 
   function parseDateMs(str, fallbackMs) {
@@ -445,7 +445,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       var yTop    = topPad + t.row * rowHeight;
       var yCenter = yTop + 18;
-      var color   = statusColors[t.status] || '#5e72e4';
+      var color   = statusColors[t.status] || '#3f3f46';
 
       coordsById[t.id] = {
         left: x1Px,
@@ -485,8 +485,8 @@ document.addEventListener('DOMContentLoaded', function () {
         + ' C ' + c1x.toFixed(1) + ' ' + y1.toFixed(1)
         + ', ' + c2x.toFixed(1) + ' ' + y2.toFixed(1)
         + ', ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + '" '
-        + 'fill="none" stroke="#8392ab" stroke-width="1.8" stroke-dasharray="0" />';
-      pathsHtml += '<circle cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="3.5" fill="#5e72e4" />';
+        + 'fill="none" stroke="#71717a" stroke-width="1.8" stroke-dasharray="0" />';
+      pathsHtml += '<circle cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="3.5" fill="#111111" />';
     });
 
     svgEl.innerHTML = pathsHtml;
@@ -498,8 +498,8 @@ document.addEventListener('DOMContentLoaded', function () {
       document.querySelectorAll('#scaleSwitcher button').forEach(function (b) {
         var active = (b === btn);
         b.classList.toggle('active', active);
-        b.classList.toggle('btn-primary', active);
-        b.classList.toggle('btn-outline-primary', !active);
+        b.classList.toggle('btn-dark', active);
+        b.classList.toggle('btn-outline-dark', !active);
       });
       renderGantt();
     });

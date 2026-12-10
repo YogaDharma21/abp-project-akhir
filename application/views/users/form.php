@@ -1,7 +1,7 @@
 <div class="card shadow-sm col-md-8">
   <div class="card-header pb-0"><h6><?= $title; ?></h6></div>
   <div class="card-body">
-    <?= validation_errors('<div class="alert alert-danger text-white text-sm">', '</div>'); ?>
+    <?= validation_errors('<div class="alert alert-danger text-sm">', '</div>'); ?>
     <form method="post" action="<?= base_url($user ? 'users/update/'.$user['id'] : 'users/store'); ?>">
       <div class="mb-3">
         <label class="form-control-label">Nama Lengkap</label>
@@ -43,7 +43,7 @@
           <option value="0" <?= (($user['is_active'] ?? 1) == 0) ? 'selected' : ''; ?>>Nonaktif</option>
         </select>
       </div>
-      <button type="submit" class="btn bg-gradient-primary btn-sm">Simpan User</button>
+      <button type="submit" class="btn btn-dark btn-sm">Simpan User</button>
       <a href="<?= base_url('users'); ?>" class="btn btn-outline-secondary btn-sm">Kembali</a>
     </form>
   </div>

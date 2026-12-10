@@ -5,9 +5,9 @@ $esc = static function ($value) {
 $manager      = is_manager();
 $status_opts  = ['Sangat Baik', 'Baik', 'Perlu Perhatian'];
 $status_badge = [
-  'Sangat Baik'     => 'bg-gradient-success',
-  'Baik'            => 'bg-gradient-info',
-  'Perlu Perhatian' => 'bg-gradient-warning'
+  'Sangat Baik'     => 'bg-dark text-white',
+  'Baik'            => 'bg-light text-dark border',
+  'Perlu Perhatian' => 'bg-light text-dark border'
 ];
 ?>
 
@@ -15,17 +15,8 @@ $status_badge = [
   <div class="col-xl-3 col-sm-6">
     <div class="card shadow-sm h-100">
       <div class="card-body p-3">
-        <div class="row align-items-center">
-          <div class="col-8">
-            <p class="text-sm mb-0 text-uppercase font-weight-bold text-secondary">Tugas Selesai</p>
-            <h5 class="font-weight-bolder mb-0"><?= (int) $summary['done_tasks']; ?></h5>
-          </div>
-          <div class="col-4 text-end">
-            <div class="icon icon-shape bg-gradient-success shadow-success text-center rounded-circle">
-              <i class="ni ni-check-bold text-lg opacity-10" aria-hidden="true"></i>
-            </div>
-          </div>
-        </div>
+        <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Tugas Selesai</p>
+        <h4 class="font-weight-bolder mb-0 text-dark"><?= (int) $summary['done_tasks']; ?></h4>
       </div>
     </div>
   </div>
@@ -33,17 +24,8 @@ $status_badge = [
   <div class="col-xl-3 col-sm-6">
     <div class="card shadow-sm h-100">
       <div class="card-body p-3">
-        <div class="row align-items-center">
-          <div class="col-8">
-            <p class="text-sm mb-0 text-uppercase font-weight-bold text-secondary">Tepat Deadline</p>
-            <h5 class="font-weight-bolder mb-0"><?= (int) $summary['on_time_tasks']; ?></h5>
-          </div>
-          <div class="col-4 text-end">
-            <div class="icon icon-shape bg-gradient-info shadow-info text-center rounded-circle">
-              <i class="ni ni-watch-time text-lg opacity-10" aria-hidden="true"></i>
-            </div>
-          </div>
-        </div>
+        <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Tepat Deadline</p>
+        <h4 class="font-weight-bolder mb-0 text-dark"><?= (int) $summary['on_time_tasks']; ?></h4>
       </div>
     </div>
   </div>
@@ -51,17 +33,8 @@ $status_badge = [
   <div class="col-xl-3 col-sm-6">
     <div class="card shadow-sm h-100">
       <div class="card-body p-3">
-        <div class="row align-items-center">
-          <div class="col-8">
-            <p class="text-sm mb-0 text-uppercase font-weight-bold text-secondary">Lewat Deadline</p>
-            <h5 class="font-weight-bolder mb-0"><?= (int) $summary['late_tasks']; ?></h5>
-          </div>
-          <div class="col-4 text-end">
-            <div class="icon icon-shape bg-gradient-danger shadow-danger text-center rounded-circle">
-              <i class="ni ni-time-alarm text-lg opacity-10" aria-hidden="true"></i>
-            </div>
-          </div>
-        </div>
+        <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Lewat Deadline</p>
+        <h4 class="font-weight-bolder mb-0 text-dark"><?= (int) $summary['late_tasks']; ?></h4>
       </div>
     </div>
   </div>
@@ -69,17 +42,8 @@ $status_badge = [
   <div class="col-xl-3 col-sm-6">
     <div class="card shadow-sm h-100">
       <div class="card-body p-3">
-        <div class="row align-items-center">
-          <div class="col-8">
-            <p class="text-sm mb-0 text-uppercase font-weight-bold text-secondary">Perlu Perhatian</p>
-            <h5 class="font-weight-bolder mb-0" id="statAttentionCount"><?= (int) $summary['attention_count']; ?></h5>
-          </div>
-          <div class="col-4 text-end">
-            <div class="icon icon-shape bg-gradient-warning shadow-warning text-center rounded-circle">
-              <i class="ni ni-bell-55 text-lg opacity-10" aria-hidden="true"></i>
-            </div>
-          </div>
-        </div>
+        <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Perlu Perhatian</p>
+        <h4 class="font-weight-bolder mb-0 text-dark" id="statAttentionCount"><?= (int) $summary['attention_count']; ?></h4>
       </div>
     </div>
   </div>
@@ -114,26 +78,26 @@ $status_badge = [
                   $total = (int) $m['total_tasks'];
                   $done  = (int) $m['done_tasks'];
                   $pct   = $total > 0 ? round(($done / $total) * 100) : 0;
-                  $badge = $status_badge[$m['work_status']] ?? 'bg-gradient-secondary';
+                  $badge = $status_badge[$m['work_status']] ?? 'bg-light text-dark border';
                 ?>
                 <tr>
                   <td class="ps-4">
-                    <h6 class="mb-0 text-sm"><?= $esc($m['name']); ?></h6>
+                    <h6 class="mb-0 text-sm text-dark"><?= $esc($m['name']); ?></h6>
                     <p class="text-xs text-secondary mb-0">
                       <?= $esc($m['division_name'] ?: '-'); ?> &middot; <?= $esc($m['role_name'] ?: '-'); ?>
                     </p>
                   </td>
                   <td style="min-width: 190px;">
                     <div class="d-flex align-items-center gap-2">
-                      <span class="text-xs font-weight-bold text-nowrap"><?= $done; ?>/<?= $total; ?> (<?= $pct; ?>%)</span>
+                      <span class="text-xs font-weight-bold text-nowrap text-dark"><?= $done; ?>/<?= $total; ?> (<?= $pct; ?>%)</span>
                       <div class="progress w-100" style="height: 6px;">
-                        <div class="progress-bar bg-gradient-info" role="progressbar" style="width: <?= $pct; ?>%;" aria-valuenow="<?= $pct; ?>" aria-valuemin="0" aria-valuemax="100"></div>
+                        <div class="progress-bar" role="progressbar" style="width: <?= $pct; ?>%;" aria-valuenow="<?= $pct; ?>" aria-valuemin="0" aria-valuemax="100"></div>
                       </div>
                     </div>
                   </td>
                   <td>
-                    <span class="badge bg-gradient-success me-1"><?= (int) $m['on_time_tasks']; ?> Tepat</span>
-                    <span class="badge bg-gradient-danger"><?= (int) $m['late_tasks']; ?> Telat</span>
+                    <span class="badge bg-light text-dark border me-1"><?= (int) $m['on_time_tasks']; ?> Tepat</span>
+                    <span class="badge bg-dark text-white"><?= (int) $m['late_tasks']; ?> Telat</span>
                   </td>
                   <td style="min-width: 170px;">
                     <?php if ($manager): ?>
@@ -152,7 +116,7 @@ $status_badge = [
                   </td>
                   <td class="text-center">
                     <button type="button"
-                            class="btn btn-xs btn-outline-primary mb-0 js-view-tasks"
+                            class="btn btn-xs btn-outline-dark mb-0 js-view-tasks"
                             data-user-id="<?= (int) $m['id']; ?>"
                             data-user-name="<?= $esc($m['name']); ?>">
                       Lihat Tugas
@@ -206,10 +170,10 @@ document.addEventListener('DOMContentLoaded', function () {
   var memberTasksBase = <?= json_encode(base_url('evaluations/member_tasks/')); ?>;
 
   var statusLabels = {
-    backlog:     { text: 'Backlog',     cls: 'bg-gradient-secondary' },
-    todo:        { text: 'To Do',       cls: 'bg-gradient-warning' },
-    in_progress: { text: 'In Progress', cls: 'bg-gradient-info' },
-    done:        { text: 'Done',        cls: 'bg-gradient-success' }
+    backlog:     { text: 'Backlog',     cls: 'bg-light text-dark border' },
+    todo:        { text: 'To Do',       cls: 'bg-light text-dark border' },
+    in_progress: { text: 'In Progress', cls: 'bg-light text-dark border' },
+    done:        { text: 'Done',        cls: 'bg-dark text-white' }
   };
 
   function showToast(msg) {
@@ -317,7 +281,7 @@ document.addEventListener('DOMContentLoaded', function () {
         tdProject.textContent = t.project_name || '-';
 
         var tdStatus = document.createElement('td');
-        var stInfo = statusLabels[t.status] || { text: t.status || '-', cls: 'bg-gradient-secondary' };
+        var stInfo = statusLabels[t.status] || { text: t.status || '-', cls: 'bg-light text-dark border' };
         tdStatus.appendChild(createBadge(stInfo.text, stInfo.cls));
 
         var tdDue = document.createElement('td');
@@ -326,11 +290,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var tdTiming = document.createElement('td');
         if (t.is_late) {
-          tdTiming.appendChild(createBadge('Telat', 'bg-gradient-danger'));
+          tdTiming.appendChild(createBadge('Telat', 'bg-dark text-white'));
         } else if (!t.due_date) {
-          tdTiming.appendChild(createBadge('Tanpa Tenggat', 'bg-gradient-secondary'));
+          tdTiming.appendChild(createBadge('Tanpa Tenggat', 'bg-light text-dark border'));
         } else {
-          tdTiming.appendChild(createBadge('Tepat Waktu', 'bg-gradient-success'));
+          tdTiming.appendChild(createBadge('Tepat Waktu', 'bg-light text-dark border'));
         }
 
         tr.appendChild(tdTitle);

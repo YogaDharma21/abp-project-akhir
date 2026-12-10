@@ -23,7 +23,7 @@ $manager = is_manager();
             <label class="form-control-label">Deskripsi</label>
             <textarea name="description" class="form-control" rows="3" placeholder="Fokus dan tanggung jawab divisi"><?= $esc($edit_division['description'] ?? ''); ?></textarea>
           </div>
-          <button type="submit" class="btn bg-gradient-primary btn-sm w-100 mb-0">
+          <button type="submit" class="btn btn-dark btn-sm w-100 mb-0">
             <?= $edit_division ? 'Perbarui Divisi' : 'Simpan Divisi'; ?>
           </button>
           <?php if ($edit_division): ?>
@@ -51,8 +51,8 @@ $manager = is_manager();
           <div class="card shadow-sm h-100">
             <div class="card-body d-flex flex-column">
               <div class="d-flex justify-content-between align-items-start mb-2">
-                <h6 class="font-weight-bolder mb-0"><?= $esc($d['name']); ?></h6>
-                <span class="badge bg-gradient-primary"><?= (int) $d['member_count']; ?> Anggota</span>
+                <h6 class="font-weight-bolder mb-0 text-dark"><?= $esc($d['name']); ?></h6>
+                <span class="badge bg-dark text-white"><?= (int) $d['member_count']; ?> Anggota</span>
               </div>
               <p class="text-xs text-secondary mb-3">
                 <?= $esc($d['description'] ?: 'Belum ada deskripsi divisi.'); ?>
@@ -63,8 +63,8 @@ $manager = is_manager();
                 </span>
                 <?php if ($manager): ?>
                 <div class="d-flex gap-2">
-                  <a href="<?= base_url('teams/index/' . (int) $d['id']); ?>" class="btn btn-xs bg-gradient-warning mb-0">Edit</a>
-                  <a href="<?= base_url('teams/delete/' . (int) $d['id']); ?>" data-confirm="Hapus divisi <?= $esc($d['name']); ?>? Anggota di divisi ini akan dilepas." class="btn btn-xs bg-gradient-danger mb-0 btn-delete">Hapus</a>
+                  <a href="<?= base_url('teams/index/' . (int) $d['id']); ?>" class="btn btn-xs btn-outline-dark mb-0">Edit</a>
+                  <a href="<?= base_url('teams/delete/' . (int) $d['id']); ?>" data-confirm="Hapus divisi <?= $esc($d['name']); ?>? Anggota di divisi ini akan dilepas." class="btn btn-xs btn-outline-secondary mb-0 btn-delete">Hapus</a>
                 </div>
                 <?php endif; ?>
               </div>
@@ -85,7 +85,7 @@ $manager = is_manager();
           <h6 class="mb-0">Daftar Anggota &amp; Beban Tugas</h6>
           <p class="text-xs text-secondary mb-0">Distribusi divisi dan jumlah tugas aktif tiap anggota</p>
         </div>
-        <span class="badge bg-gradient-info"><?= count($members); ?> Anggota</span>
+        <span class="badge bg-light text-dark border"><?= count($members); ?> Anggota</span>
       </div>
       <div class="card-body px-0 pt-3 pb-2">
         <div class="table-responsive p-0">
@@ -107,10 +107,10 @@ $manager = is_manager();
               <?php else: ?>
                 <?php foreach ($members as $m):
                   $role_id = (int) $m['role_id'];
-                  $role_badge = $role_id === 1 ? 'bg-gradient-primary' : ($role_id === 2 ? 'bg-gradient-info' : 'bg-gradient-secondary');
+                  $role_badge = $role_id === 1 ? 'bg-dark text-white' : 'bg-light text-dark border';
                   $active_tasks = (int) $m['active_tasks'];
                   $done_tasks   = (int) $m['done_tasks'];
-                  $load_badge   = $active_tasks >= 4 ? 'bg-gradient-danger' : ($active_tasks >= 2 ? 'bg-gradient-warning' : 'bg-gradient-success');
+                  $load_badge   = $active_tasks >= 4 ? 'bg-dark text-white' : 'bg-light text-dark border';
                 ?>
                 <tr>
                   <td class="ps-4">

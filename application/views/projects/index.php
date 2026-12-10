@@ -4,26 +4,26 @@ $esc = static function ($value) {
 };
 $manager = is_manager();
 $status_map = [
-  'belum_mulai' => ['label' => 'Belum Mulai', 'badge' => 'bg-gradient-secondary'],
-  'proses'      => ['label' => 'Proses',      'badge' => 'bg-gradient-info'],
-  'selesai'     => ['label' => 'Selesai',     'badge' => 'bg-gradient-success']
+  'belum_mulai' => ['label' => 'Belum Mulai', 'badge' => 'bg-light text-dark border'],
+  'proses'      => ['label' => 'Proses',      'badge' => 'bg-light text-dark border'],
+  'selesai'     => ['label' => 'Selesai',     'badge' => 'bg-dark text-white']
 ];
 ?>
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
   <div class="d-flex flex-wrap gap-2">
-    <a href="<?= base_url('projects'); ?>" class="btn btn-sm mb-0 <?= $division_id === NULL ? 'bg-gradient-primary' : 'btn-white text-dark'; ?>">
+    <a href="<?= base_url('projects'); ?>" class="btn btn-sm mb-0 <?= $division_id === NULL ? 'btn-dark' : 'btn-outline-secondary'; ?>">
       Semua Divisi
     </a>
     <?php foreach ($divisions as $d): ?>
-      <a href="<?= base_url('projects?division_id=' . (int) $d['id']); ?>" class="btn btn-sm mb-0 <?= ((int) $division_id === (int) $d['id']) ? 'bg-gradient-primary' : 'btn-white text-dark'; ?>">
+      <a href="<?= base_url('projects?division_id=' . (int) $d['id']); ?>" class="btn btn-sm mb-0 <?= ((int) $division_id === (int) $d['id']) ? 'btn-dark' : 'btn-outline-secondary'; ?>">
         <?= $esc($d['name']); ?>
       </a>
     <?php endforeach; ?>
   </div>
 
   <?php if ($manager): ?>
-  <button type="button" class="btn btn-sm bg-gradient-dark mb-0" data-bs-toggle="collapse" data-bs-target="#projectFormCollapse" aria-expanded="<?= $edit_project ? 'true' : 'false'; ?>">
+  <button type="button" class="btn btn-sm btn-dark mb-0" data-bs-toggle="collapse" data-bs-target="#projectFormCollapse" aria-expanded="<?= $edit_project ? 'true' : 'false'; ?>">
     <?= $edit_project ? 'Form Edit Proyek' : '+ Tambah Proyek'; ?>
   </button>
   <?php endif; ?>
@@ -82,7 +82,7 @@ $status_map = [
           </div>
         </div>
         <div class="mt-3 d-flex gap-2">
-          <button type="submit" class="btn btn-sm bg-gradient-primary mb-0">
+          <button type="submit" class="btn btn-sm btn-dark mb-0">
             <?= $edit_project ? 'Perbarui Proyek' : 'Simpan Proyek'; ?>
           </button>
           <?php if ($edit_project): ?>
@@ -112,13 +112,13 @@ $status_map = [
       $in_progress = (int) $p['in_progress_count'];
       $done        = (int) $p['done_count'];
       $pct         = $total > 0 ? round(($done / $total) * 100) : 0;
-      $status_info = $status_map[$p['status']] ?? ['label' => $p['status'], 'badge' => 'bg-gradient-secondary'];
+      $status_info = $status_map[$p['status']] ?? ['label' => $p['status'], 'badge' => 'bg-light text-dark border'];
     ?>
     <div class="col-xl-4 col-md-6">
       <div class="card shadow-sm h-100">
         <div class="card-body d-flex flex-column">
           <div class="d-flex justify-content-between align-items-center mb-2">
-            <span class="text-xxs font-weight-bolder text-primary text-uppercase">
+            <span class="text-xxs font-weight-bolder text-secondary text-uppercase">
               <?= $esc($p['division_name'] ?? 'Tanpa Divisi'); ?>
             </span>
             <span class="badge <?= $status_info['badge']; ?>"><?= $esc($status_info['label']); ?></span>
@@ -144,28 +144,28 @@ $status_map = [
           <div class="mb-3">
             <div class="d-flex justify-content-between align-items-center mb-1">
               <span class="text-xs text-secondary">Progress</span>
-              <span class="text-xs font-weight-bold"><?= $pct; ?>% (<?= $done; ?>/<?= $total; ?>)</span>
+              <span class="text-xs font-weight-bold text-dark"><?= $pct; ?>% (<?= $done; ?>/<?= $total; ?>)</span>
             </div>
             <div class="progress" style="height: 6px;">
-              <div class="progress-bar bg-gradient-info" role="progressbar" style="width: <?= $pct; ?>%;" aria-valuenow="<?= $pct; ?>" aria-valuemin="0" aria-valuemax="100"></div>
+              <div class="progress-bar" role="progressbar" style="width: <?= $pct; ?>%;" aria-valuenow="<?= $pct; ?>" aria-valuemin="0" aria-valuemax="100"></div>
             </div>
           </div>
 
           <div class="d-flex flex-wrap gap-2 mb-3">
-            <span class="badge bg-gradient-secondary">Belum: <?= $not_done; ?></span>
-            <span class="badge bg-gradient-info">Proses: <?= $in_progress; ?></span>
-            <span class="badge bg-gradient-success">Selesai: <?= $done; ?></span>
+            <span class="badge bg-light text-dark border">Belum: <?= $not_done; ?></span>
+            <span class="badge bg-light text-dark border">Proses: <?= $in_progress; ?></span>
+            <span class="badge bg-dark text-white">Selesai: <?= $done; ?></span>
           </div>
 
           <div class="mt-auto pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
             <div class="d-flex gap-2">
-              <a href="<?= base_url('projects/board/' . (int) $p['id']); ?>" class="btn btn-xs bg-gradient-primary mb-0">Board</a>
-              <a href="<?= base_url('projects/map/' . (int) $p['id']); ?>" class="btn btn-xs bg-gradient-info mb-0">Map</a>
+              <a href="<?= base_url('projects/board/' . (int) $p['id']); ?>" class="btn btn-xs btn-dark mb-0">Board</a>
+              <a href="<?= base_url('projects/map/' . (int) $p['id']); ?>" class="btn btn-xs btn-outline-dark mb-0">Map</a>
             </div>
             <?php if ($manager): ?>
             <div class="d-flex gap-2">
-              <a href="<?= base_url('projects/index/' . (int) $p['id']); ?>" class="btn btn-xs bg-gradient-warning mb-0">Edit</a>
-              <a href="<?= base_url('projects/delete/' . (int) $p['id']); ?>" data-confirm="Hapus proyek <?= $esc($p['name']); ?> beserta seluruh tugasnya?" class="btn btn-xs bg-gradient-danger mb-0 btn-delete">Hapus</a>
+              <a href="<?= base_url('projects/index/' . (int) $p['id']); ?>" class="btn btn-xs btn-outline-dark mb-0">Edit</a>
+              <a href="<?= base_url('projects/delete/' . (int) $p['id']); ?>" data-confirm="Hapus proyek <?= $esc($p['name']); ?> beserta seluruh tugasnya?" class="btn btn-xs btn-outline-secondary mb-0 btn-delete">Hapus</a>
             </div>
             <?php endif; ?>
           </div>

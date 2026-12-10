@@ -6,10 +6,10 @@ $manager         = is_manager();
 $current_user_id = (int) $this->session->userdata('user_id');
 
 $columns = [
-  'backlog'     => ['label' => 'Backlog',     'badge' => 'bg-gradient-secondary'],
-  'todo'        => ['label' => 'To Do',       'badge' => 'bg-gradient-warning'],
-  'in_progress' => ['label' => 'In Progress', 'badge' => 'bg-gradient-info'],
-  'done'        => ['label' => 'Done',        'badge' => 'bg-gradient-success']
+  'backlog'     => ['label' => 'Backlog',     'badge' => 'bg-light text-dark border'],
+  'todo'        => ['label' => 'To Do',       'badge' => 'bg-light text-dark border'],
+  'in_progress' => ['label' => 'In Progress', 'badge' => 'bg-light text-dark border'],
+  'done'        => ['label' => 'Done',        'badge' => 'bg-dark text-white']
 ];
 $col_keys = array_keys($columns);
 
@@ -31,9 +31,9 @@ $now_ts      = time();
     opacity: 0.5;
   }
   .kanban-dropzone.is-dragover {
-    background: rgba(94, 114, 228, 0.08);
+    background: rgba(17, 17, 17, 0.06);
     border-radius: 0.75rem;
-    outline: 2px dashed #5e72e4;
+    outline: 2px dashed #111111;
   }
 </style>
 
@@ -42,7 +42,7 @@ $now_ts      = time();
     <div>
       <div class="d-flex align-items-center gap-2 mb-1">
         <h5 class="font-weight-bolder mb-0"><?= $esc($project['name']); ?></h5>
-        <span class="badge bg-gradient-primary"><?= $done_tasks; ?>/<?= $total_tasks; ?> Selesai (<?= $pct; ?>%)</span>
+        <span class="badge bg-dark text-white"><?= $done_tasks; ?>/<?= $total_tasks; ?> Selesai (<?= $pct; ?>%)</span>
       </div>
       <p class="text-xs text-secondary mb-0">
         <?= $esc($project['description'] ?: 'Kelola tugas proyek melalui kolom status di bawah ini.'); ?>
@@ -63,9 +63,9 @@ $now_ts      = time();
       </select>
       <?php endif; ?>
       <a href="<?= base_url('projects'); ?>" class="btn btn-sm btn-outline-secondary mb-0">Daftar Proyek</a>
-      <a href="<?= base_url('projects/map/' . (int) $project['id']); ?>" class="btn btn-sm bg-gradient-info mb-0">Map Timeline</a>
+      <a href="<?= base_url('projects/map/' . (int) $project['id']); ?>" class="btn btn-sm btn-outline-dark mb-0">Map Timeline</a>
       <?php if ($manager): ?>
-      <button type="button" class="btn btn-sm bg-gradient-primary mb-0" id="btnAddTask">
+      <button type="button" class="btn btn-sm btn-dark mb-0" id="btnAddTask">
         + Tambah Tugas
       </button>
       <?php endif; ?>
@@ -79,7 +79,7 @@ $now_ts      = time();
     $col_items = $tasks[$col_key] ?? [];
   ?>
   <div class="col-xl-3 col-md-6">
-    <div class="card shadow-sm h-100 bg-gray-100 kanban-column" data-status="<?= $esc($col_key); ?>">
+    <div class="card shadow-sm h-100 kanban-column" data-status="<?= $esc($col_key); ?>">
       <div class="card-header bg-transparent pb-2 d-flex justify-content-between align-items-center">
         <h6 class="font-weight-bolder mb-0 text-sm"><?= $esc($col['label']); ?></h6>
         <span class="badge <?= $col['badge']; ?> kanban-col-count" data-status="<?= $esc($col_key); ?>">
@@ -109,8 +109,8 @@ $now_ts      = time();
              data-due-label="<?= $esc($due_label); ?>">
           <div class="card-body p-3">
             <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-              <h6 class="text-sm font-weight-bolder mb-0"><?= $esc($t['title']); ?></h6>
-              <span class="badge bg-gradient-light text-dark text-xxs flex-shrink-0">
+              <h6 class="text-sm font-weight-bolder mb-0 text-dark"><?= $esc($t['title']); ?></h6>
+              <span class="badge bg-light text-dark border text-xxs flex-shrink-0">
                 <?= $esc($t['assignee_name'] ?: 'Belum Ditunjuk'); ?>
               </span>
             </div>
@@ -120,18 +120,18 @@ $now_ts      = time();
             <?php endif; ?>
 
             <?php if (!empty($t['depends_on_title'])): ?>
-            <div class="text-xxs text-primary font-weight-bold mb-2">
+            <div class="text-xxs text-dark font-weight-bold mb-2">
               Dependensi: <?= $esc($t['depends_on_title']); ?>
             </div>
             <?php endif; ?>
 
             <div class="mb-2">
               <?php if ($t['status'] === 'done'): ?>
-                <span class="badge bg-gradient-success text-xxs task-due-badge">Selesai</span>
+                <span class="badge bg-dark text-white text-xxs task-due-badge">Selesai</span>
               <?php elseif ($is_overdue): ?>
-                <span class="badge bg-gradient-danger text-xxs task-due-badge">Lewat Deadline (<?= $esc($due_label); ?>)</span>
+                <span class="badge bg-dark text-white text-xxs task-due-badge">Lewat Deadline (<?= $esc($due_label); ?>)</span>
               <?php else: ?>
-                <span class="badge bg-gradient-secondary text-xxs task-due-badge"><?= $esc($due_label); ?></span>
+                <span class="badge bg-light text-dark border text-xxs task-due-badge"><?= $esc($due_label); ?></span>
               <?php endif; ?>
             </div>
 
@@ -139,7 +139,7 @@ $now_ts      = time();
               <div class="d-flex gap-1">
                 <?php if ($manager): ?>
                 <button type="button"
-                        class="btn btn-xs btn-outline-warning mb-0 btn-edit-task"
+                        class="btn btn-xs btn-outline-dark mb-0 btn-edit-task"
                         data-id="<?= (int) $t['id']; ?>"
                         data-title="<?= $esc($t['title']); ?>"
                         data-description="<?= $esc($t['description'] ?? ''); ?>"
@@ -152,7 +152,7 @@ $now_ts      = time();
                 </button>
                 <a href="<?= base_url('projects/delete_task/' . (int) $t['id']); ?>"
                    data-confirm="Hapus tugas <?= $esc($t['title']); ?>?"
-                   class="btn btn-xs btn-outline-danger mb-0 btn-delete">
+                   class="btn btn-xs btn-outline-secondary mb-0 btn-delete">
                   Hapus
                 </a>
                 <?php endif; ?>
@@ -166,7 +166,7 @@ $now_ts      = time();
                   &larr;
                 </button>
                 <button type="button"
-                        class="btn btn-xs btn-outline-primary mb-0 btn-move-next"
+                        class="btn btn-xs btn-outline-dark mb-0 btn-move-next"
                         title="Geser ke kanan"
                         <?= ($can_move && $col_idx < 3) ? '' : 'disabled'; ?>>
                   &rarr;
@@ -242,7 +242,7 @@ $now_ts      = time();
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-sm btn-outline-secondary mb-0" data-bs-dismiss="modal">Batal</button>
-          <button type="submit" class="btn btn-sm bg-gradient-primary mb-0" id="taskSubmitBtn">Simpan Tugas</button>
+          <button type="submit" class="btn btn-sm btn-dark mb-0" id="taskSubmitBtn">Simpan Tugas</button>
         </div>
       </form>
     </div>
@@ -296,13 +296,13 @@ document.addEventListener('DOMContentLoaded', function () {
       var nowSec   = Math.floor(Date.now() / 1000);
       dueBadge.className = 'badge text-xxs task-due-badge';
       if (newStatus === 'done') {
-        dueBadge.classList.add('bg-gradient-success');
+        dueBadge.classList.add('bg-dark', 'text-white');
         dueBadge.textContent = 'Selesai';
       } else if (dueTs > 0 && dueTs < nowSec) {
-        dueBadge.classList.add('bg-gradient-danger');
+        dueBadge.classList.add('bg-dark', 'text-white');
         dueBadge.textContent = 'Lewat Deadline (' + dueLabel + ')';
       } else {
-        dueBadge.classList.add('bg-gradient-secondary');
+        dueBadge.classList.add('bg-light', 'text-dark', 'border');
         dueBadge.textContent = dueLabel;
       }
     }
