@@ -73,11 +73,11 @@ class Projects extends CI_Controller {
     redirect('projects');
   }
 
-  public function board($project_id) {
-    $project = $this->Project_model->get_by_id($project_id);
-    if (!$project) show_404();
+  public function board($project_id = NULL) {
+    list($project, $all_projects) = $this->_resolve_active_project($project_id);
+    $resolved_id = (int) $project['id'];
 
-    $raw_tasks = $this->Task_model->get_by_project($project_id);
+    $raw_tasks = $this->Task_model->get_by_project($resolved_id);
     $grouped   = [
       'backlog'     => [],
       'todo'        => [],
@@ -90,12 +90,13 @@ class Projects extends CI_Controller {
       }
     }
 
-    $data['title']     = 'Kanban Board - ' . $project['name'];
-    $data['menus']     = get_user_menus();
-    $data['project']   = $project;
-    $data['tasks']     = $grouped;
-    $data['all_tasks'] = $raw_tasks;
-    $data['users']     = $this->User_model->get_all();
+    $data['title']        = 'Kanban Board - ' . $project['name'];
+    $data['menus']        = get_user_menus();
+    $data['project']      = $project;
+    $data['all_projects'] = $all_projects;
+    $data['tasks']        = $grouped;
+    $data['all_tasks']    = $raw_tasks;
+    $data['users']        = $this->User_model->get_all();
 
     $this->load->view('templates/header', $data);
     $this->load->view('templates/sidebar', $data);
@@ -104,14 +105,15 @@ class Projects extends CI_Controller {
     $this->load->view('templates/footer');
   }
 
-  public function map($project_id) {
-    $project = $this->Project_model->get_by_id($project_id);
-    if (!$project) show_404();
+  public function map($project_id = NULL) {
+    list($project, $all_projects) = $this->_resolve_active_project($project_id);
+    $resolved_id = (int) $project['id'];
 
     $data['title']          = 'Map Timeline - ' . $project['name'];
     $data['menus']          = get_user_menus();
     $data['project']        = $project;
-    $data['tasks']          = $this->Task_model->get_by_project($project_id);
+    $data['all_projects']   = $all_projects;
+    $data['tasks']          = $this->Task_model->get_by_project($resolved_id);
     $data['division_cards'] = $this->Task_model->get_division_summary_cards();
 
     $this->load->view('templates/header', $data);
@@ -119,6 +121,31 @@ class Projects extends CI_Controller {
     $this->load->view('templates/topbar', $data);
     $this->load->view('projects/map', $data);
     $this->load->view('templates/footer');
+  }
+
+  private function _resolve_active_project($project_id = NULL) {
+    $all_projects = $this->Project_model->get_all();
+    if (empty($all_projects)) {
+      $this->session->set_flashdata('error', 'Belum ada proyek. Silakan buat proyek terlebih dahulu.');
+      redirect('projects');
+    }
+
+    $project = NULL;
+    if ($project_id !== NULL) {
+      $project = $this->Project_model->get_by_id((int) $project_id);
+      if (!$project) show_404();
+    } else {
+      $saved_id = (int) $this->session->userdata('active_project_id');
+      if ($saved_id > 0) {
+        $project = $this->Project_model->get_by_id($saved_id);
+      }
+      if (!$project) {
+        $project = $all_projects[0];
+      }
+    }
+
+    $this->session->set_userdata('active_project_id', (int) $project['id']);
+    return [$project, $all_projects];
   }
 
   public function store_task($project_id) {

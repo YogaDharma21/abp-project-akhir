@@ -124,7 +124,11 @@ $status_map = [
             <span class="badge <?= $status_info['badge']; ?>"><?= $esc($status_info['label']); ?></span>
           </div>
 
-          <h6 class="font-weight-bolder mb-1"><?= $esc($p['name']); ?></h6>
+          <h6 class="font-weight-bolder mb-1">
+            <a href="<?= base_url('projects/board/' . (int) $p['id']); ?>" class="text-dark text-decoration-none">
+              <?= $esc($p['name']); ?>
+            </a>
+          </h6>
           <p class="text-xs text-secondary mb-3">
             <?= $esc($p['description'] ?: 'Belum ada deskripsi proyek.'); ?>
           </p>

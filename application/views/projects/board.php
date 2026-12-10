@@ -52,7 +52,16 @@ $now_ts      = time();
       </p>
     </div>
 
-    <div class="d-flex flex-wrap gap-2">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <?php if (!empty($all_projects)): ?>
+      <select class="form-select form-select-sm w-auto" aria-label="Pilih Proyek" onchange="if (this.value) window.location.href = this.value;">
+        <?php foreach ($all_projects as $ap): ?>
+        <option value="<?= base_url('projects/board/' . (int) $ap['id']); ?>" <?= ((int) $ap['id'] === (int) $project['id']) ? 'selected' : ''; ?>>
+          <?= $esc($ap['name']); ?>
+        </option>
+        <?php endforeach; ?>
+      </select>
+      <?php endif; ?>
       <a href="<?= base_url('projects'); ?>" class="btn btn-sm btn-outline-secondary mb-0">Daftar Proyek</a>
       <a href="<?= base_url('projects/map/' . (int) $project['id']); ?>" class="btn btn-sm bg-gradient-info mb-0">Map Timeline</a>
       <?php if ($manager): ?>
