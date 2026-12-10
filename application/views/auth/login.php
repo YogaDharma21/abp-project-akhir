@@ -34,7 +34,7 @@
                 <label class="form-control-label">Password</label>
                 <input type="password" name="password" class="form-control" required>
               </div>
-              <button type="submit" class="btn bg-gradient-primary w-100 mb-0">Masuk</button>
+              <button type="submit" class="btn btn-dark w-100 mb-0">Masuk</button>
             </form>
           </div>
         </div>

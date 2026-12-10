@@ -120,7 +120,7 @@ INSERT INTO role_access_menu (role_id, menu_id) VALUES
 (3, 1), (3, 2), (3, 3), (3, 4), (3, 5), (3, 6), (3, 10);
 
 INSERT INTO projects (id, division_id, name, description, status, start_date, end_date, created_by) VALUES
-(1, 1, 'Redesign Portal Karyawan SINKRO', 'Pembaruan antarmuka portal internal karyawan berbasis Argon UI untuk akses lintas divisi.', 'selesai', '2026-10-01', '2026-11-10', 2),
+(1, 1, 'Redesign Portal Karyawan Internal', 'Pembaruan antarmuka portal internal karyawan untuk akses lintas divisi.', 'selesai', '2026-10-01', '2026-11-10', 2),
 (2, 2, 'Integrasi API Presensi & Payroll', 'Sinkronisasi otomatis data mesin presensi harian ke modul kalkulasi payroll bulanan.', 'proses', '2026-11-15', '2026-12-28', 2),
 (3, 3, 'Kampanye Peluncuran Produk Q4', 'Koordinasi aset kreatif, distribusi media sosial, dan evaluasi konversi peluncuran Q4.', 'proses', '2026-11-20', '2026-12-30', 2),
 (4, 2, 'Automasi Laporan KPI Divisi', 'Otomasi agregasi capaian tugas dan ekspor laporan KPI bulanan untuk manajemen.', 'belum_mulai', '2026-12-20', '2027-01-31', 1);

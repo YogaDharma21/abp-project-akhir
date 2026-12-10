@@ -28,8 +28,8 @@
           <div class="avatar-mono mx-auto mb-3"><?= html_escape($initials); ?></div>
           <h5 class="mb-1"><?= htmlspecialchars($user['name'] ?? '', ENT_QUOTES, 'UTF-8'); ?></h5>
           <p class="text-sm text-secondary mb-3"><?= htmlspecialchars($user['email'] ?? '', ENT_QUOTES, 'UTF-8'); ?></p>
-          <span class="badge bg-gradient-dark me-1"><?= htmlspecialchars($role['role_name'] ?? '-', ENT_QUOTES, 'UTF-8'); ?></span>
-          <span class="badge <?= !empty($user['is_active']) ? 'bg-gradient-success' : 'bg-gradient-secondary'; ?>">
+          <span class="badge bg-dark text-white me-1"><?= htmlspecialchars($role['role_name'] ?? '-', ENT_QUOTES, 'UTF-8'); ?></span>
+          <span class="badge <?= !empty($user['is_active']) ? 'bg-dark text-white' : 'bg-light text-dark border'; ?>">
             <?= !empty($user['is_active']) ? 'Aktif' : 'Nonaktif'; ?>
           </span>
         </div>
@@ -76,7 +76,7 @@
             <label class="form-control-label">Konfirmasi Password Baru</label>
             <input type="password" name="confirm_password" class="form-control" minlength="6" required>
           </div>
-          <button type="submit" class="btn bg-gradient-primary btn-sm mb-0">Perbarui Password</button>
+          <button type="submit" class="btn btn-dark btn-sm mb-0">Perbarui Password</button>
         </form>
       </div>
     </div>

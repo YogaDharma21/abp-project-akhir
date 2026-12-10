@@ -106,6 +106,15 @@ class Menus extends CI_Controller {
   }
 
   public function delete($id) {
+    $menu = $this->Menu_model->get_by_id((int) $id);
+    if (!$menu) {
+      $this->session->set_flashdata('error', 'Menu tidak ditemukan.');
+      redirect('menus');
+    }
+    if (in_array($menu['url'], ['menus', 'roles'], TRUE)) {
+      $this->session->set_flashdata('error', 'Menu inti RBAC tidak dapat dihapus.');
+      redirect('menus');
+    }
     $this->Menu_model->delete((int) $id);
     $this->session->set_flashdata('success', 'Menu berhasil dihapus.');
     redirect('menus');

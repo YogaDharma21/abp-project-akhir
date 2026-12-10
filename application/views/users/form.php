@@ -5,11 +5,11 @@
     <form method="post" action="<?= base_url($user ? 'users/update/'.$user['id'] : 'users/store'); ?>">
       <div class="mb-3">
         <label class="form-control-label">Nama Lengkap</label>
-        <input type="text" name="name" class="form-control" value="<?= $user['name'] ?? ''; ?>" required>
+        <input type="text" name="name" class="form-control" value="<?= html_escape($user['name'] ?? ''); ?>" required>
       </div>
       <div class="mb-3">
         <label class="form-control-label">Email</label>
-        <input type="email" name="email" class="form-control" value="<?= $user['email'] ?? ''; ?>" required>
+        <input type="email" name="email" class="form-control" value="<?= html_escape($user['email'] ?? ''); ?>" required>
       </div>
       <div class="mb-3">
         <label class="form-control-label">Password <?= $user ? '(Kosongkan jika tidak diubah)' : ''; ?></label>

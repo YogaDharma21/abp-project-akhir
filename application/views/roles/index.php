@@ -11,7 +11,7 @@
         <form method="post" action="<?= base_url($edit_role ? 'roles/update/'.$edit_role['id'] : 'roles/store'); ?>">
           <div class="mb-3">
             <label class="form-control-label">Nama Role</label>
-            <input type="text" name="role_name" class="form-control" value="<?= $edit_role['role_name'] ?? ''; ?>" required>
+            <input type="text" name="role_name" class="form-control" value="<?= html_escape($edit_role['role_name'] ?? ''); ?>" required>
           </div>
           <button type="submit" class="btn btn-dark btn-sm w-100">Simpan</button>
           <?php if ($edit_role): ?>
@@ -35,7 +35,7 @@
           <tbody>
             <?php foreach ($roles as $r): ?>
             <tr>
-              <td class="ps-4 text-sm font-weight-bold text-dark"><?= $r['role_name']; ?></td>
+              <td class="ps-4 text-sm font-weight-bold text-dark"><?= html_escape($r['role_name']); ?></td>
               <td class="text-center">
                 <a href="<?= base_url('roles/access/'.$r['id']); ?>" class="btn btn-xs btn-dark mb-0">Hak Akses</a>
                 <a href="<?= base_url('roles/index/'.$r['id']); ?>" class="btn btn-xs btn-outline-dark mb-0">Edit</a>

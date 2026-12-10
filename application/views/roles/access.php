@@ -1,6 +1,6 @@
 <div class="card shadow-sm">
   <div class="card-header pb-0 d-flex justify-content-between align-items-center">
-    <h6>Matriks Hak Akses Role: <span class="text-dark font-weight-bolder"><?= $role['role_name']; ?></span></h6>
+    <h6>Matriks Hak Akses Role: <span class="text-dark font-weight-bolder"><?= html_escape($role['role_name']); ?></span></h6>
     <a href="<?= base_url('roles'); ?>" class="btn btn-sm btn-outline-secondary mb-0">Kembali</a>
   </div>
   <div class="card-body px-0 pt-2 pb-2">
@@ -16,8 +16,8 @@
         <tbody>
           <?php foreach ($all_menus as $m): ?>
           <tr>
-            <td class="ps-4 text-sm font-weight-bold"><?= $m['title']; ?></td>
-            <td class="text-sm text-secondary">/<?= $m['url']; ?></td>
+            <td class="ps-4 text-sm font-weight-bold"><?= html_escape($m['title']); ?></td>
+            <td class="text-sm text-secondary">/<?= html_escape($m['url']); ?></td>
             <td class="text-center">
               <a href="<?= base_url('roles/toggle/'.$role['id'].'/'.$m['id']); ?>"
                  class="btn btn-sm mb-0 <?= has_access($role['id'], $m['id']) ? 'btn-dark' : 'btn-outline-secondary'; ?>">
