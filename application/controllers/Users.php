@@ -37,13 +37,12 @@ class Users extends CI_Controller {
     $this->form_validation->set_rules('email', 'Email', 'required|valid_email|is_unique[users.email]');
     $this->form_validation->set_rules('password', 'Password', 'required|min_length[6]');
     if ($this->form_validation->run() == FALSE) return $this->create();
-    $division_id = $this->input->post('division_id', TRUE);
     $this->User_model->insert([
       'name'        => $this->input->post('name', TRUE),
       'email'       => $this->input->post('email', TRUE),
       'password'    => password_hash($this->input->post('password'), PASSWORD_BCRYPT),
       'role_id'     => (int) $this->input->post('role_id', TRUE),
-      'division_id' => $division_id !== '' && $division_id !== NULL ? (int) $division_id : NULL,
+      'division_id' => $this->_resolve_division_id($this->input->post('division_id', TRUE)),
       'is_active'   => (int) $this->input->post('is_active', TRUE)
     ]);
     $this->session->set_flashdata('success', 'User berhasil ditambahkan.');
@@ -64,12 +63,11 @@ class Users extends CI_Controller {
   }
 
   public function update($id) {
-    $division_id = $this->input->post('division_id', TRUE);
     $data = [
       'name'        => $this->input->post('name', TRUE),
       'email'       => $this->input->post('email', TRUE),
       'role_id'     => (int) $this->input->post('role_id', TRUE),
-      'division_id' => $division_id !== '' && $division_id !== NULL ? (int) $division_id : NULL,
+      'division_id' => $this->_resolve_division_id($this->input->post('division_id', TRUE)),
       'is_active'   => (int) $this->input->post('is_active', TRUE)
     ];
     if ($this->input->post('password')) {
@@ -86,5 +84,17 @@ class Users extends CI_Controller {
       $this->session->set_flashdata('success', 'User berhasil dihapus.');
     }
     redirect('users');
+  }
+
+  private function _resolve_division_id($raw_id) {
+    if ($raw_id === NULL || $raw_id === '') {
+      return NULL;
+    }
+    $div_id = (int) $raw_id;
+    if ($div_id <= 0) {
+      return NULL;
+    }
+    $exists = $this->db->get_where('divisions', ['id' => $div_id])->row_array();
+    return $exists ? $div_id : NULL;
   }
 }

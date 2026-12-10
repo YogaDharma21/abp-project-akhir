@@ -182,6 +182,11 @@ class Projects extends CI_Controller {
   }
 
   public function move_task() {
+    if (strtoupper($this->input->method(TRUE)) !== 'POST') {
+      $this->_json_response(405, ['ok' => FALSE, 'message' => 'Method tidak diizinkan']);
+      return;
+    }
+
     $task_id = (int) $this->input->post('task_id', TRUE);
     $status  = trim((string) $this->input->post('status', TRUE));
 
