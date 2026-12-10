@@ -1,5 +1,5 @@
 :root {
-  --mono-canvas: #fafafa;
+  --mono-canvas: #f8f9fa;
   --mono-surface: #ffffff;
   --mono-text: #111111;
   --mono-text-secondary: #6b7280;
@@ -38,8 +38,63 @@ h1, h2, h3, h4, h5, h6,
 .card,
 .sidenav {
   background-color: var(--mono-surface) !important;
-  border: 1px solid var(--mono-border) !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 20px 27px 0 rgba(0, 0, 0, 0.05) !important;
+}
+
+.mono-hero-band {
+  top: 0;
+  left: 0;
+  height: 250px;
+  min-height: 250px !important;
+  background: linear-gradient(87deg, #111111 0%, #27272a 100%);
+  z-index: 0;
+}
+
+.sidenav,
+.navbar-vertical,
+.navbar-vertical.navbar-expand-xs {
+  z-index: 1030 !important;
+  max-height: calc(100vh - 2rem);
+  display: flex !important;
+  flex-direction: column;
+}
+
+.sidenav .sidenav-header {
+  flex: 0 0 auto;
+}
+
+.sidenav .navbar-collapse {
+  height: auto !important;
+  flex: 1 1 auto;
+  overflow-y: auto !important;
+}
+
+.sidenav .navbar-heading {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #71717a;
+  padding: 0.5rem 1.25rem 0.25rem;
+  margin-bottom: 0;
+}
+
+.main-content {
+  z-index: auto !important;
+}
+
+.main-content > .container-fluid > *:not(.modal) {
+  position: relative;
+}
+
+.modal-backdrop {
+  z-index: 1050 !important;
+}
+
+.modal {
+  z-index: 1060 !important;
 }
 
 .card-header {
@@ -273,4 +328,9 @@ hr.horizontal.dark {
 
 .navbar-main {
   border-radius: 0 !important;
+}
+
+.navbar-main h6,
+.navbar-main .text-white {
+  color: #ffffff !important;
 }

@@ -53,6 +53,9 @@
           </div>
         </div>
       </div>
+      <div class="card-footer bg-transparent border-top pt-3">
+        <a href="<?= base_url('auth/logout'); ?>" class="btn btn-outline-dark btn-sm w-100 mb-0">Logout</a>
+      </div>
     </div>
   </div>
 

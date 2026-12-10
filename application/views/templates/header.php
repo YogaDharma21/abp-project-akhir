@@ -11,3 +11,4 @@
   <link href="<?= base_url('assets/css/minimal-mono.css'); ?>" rel="stylesheet">
 </head>
 <body class="g-sidenav-show">
+  <div class="min-height-300 mono-hero-band position-absolute w-100"></div>

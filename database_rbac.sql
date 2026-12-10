@@ -41,6 +41,7 @@ CREATE TABLE menus (
   title VARCHAR(50) NOT NULL,
   url VARCHAR(50) NOT NULL,
   icon VARCHAR(50) NOT NULL,
+  section VARCHAR(40) NOT NULL DEFAULT 'Proyek',
   is_active TINYINT(1) DEFAULT 1
 );
 
@@ -102,22 +103,21 @@ INSERT INTO users (id, name, email, password, role_id, division_id, work_status,
 (5, 'Fajar Hidayat', 'fajar@mail.com', '$2y$10$sA6pwvW/AGtTCL72pk/1FORvRPZ/bvwZUIz6zSSoBxAabE1oHRA1y', 3, 2, 'Baik', 1),
 (6, 'Bima Wijaya', 'bima@mail.com', '$2y$10$sA6pwvW/AGtTCL72pk/1FORvRPZ/bvwZUIz6zSSoBxAabE1oHRA1y', 3, 3, 'Baik', 1);
 
-INSERT INTO menus (id, title, url, icon, is_active) VALUES
-(1, 'Dashboard', 'dashboard', '', 1),
-(2, 'Daftar Proyek', 'projects', '', 1),
-(3, 'Kanban Board', 'projects/board', '', 1),
-(4, 'Map Timeline', 'projects/map', '', 1),
-(5, 'Divisi & Tim', 'teams', '', 1),
-(6, 'Evaluasi Tim', 'evaluations', '', 1),
-(7, 'Manajemen Role', 'roles', '', 1),
-(8, 'Manajemen User', 'users', '', 1),
-(9, 'Manajemen Menu', 'menus', '', 1),
-(10, 'Profil Saya', 'profile', '', 1);
+INSERT INTO menus (id, title, url, icon, section, is_active) VALUES
+(1, 'Dashboard', 'dashboard', '', 'Proyek', 1),
+(2, 'Daftar Proyek', 'projects', '', 'Proyek', 1),
+(3, 'Kanban Board', 'projects/board', '', 'Proyek', 1),
+(4, 'Divisi & Tim', 'teams', '', 'Tim & Kinerja', 1),
+(5, 'Evaluasi Tim', 'evaluations', '', 'Tim & Kinerja', 1),
+(6, 'Manajemen Role', 'roles', '', 'Administrasi', 1),
+(7, 'Manajemen User', 'users', '', 'Administrasi', 1),
+(8, 'Manajemen Menu', 'menus', '', 'Administrasi', 1),
+(9, 'Profil Saya', 'profile', '', 'Akun', 1);
 
 INSERT INTO role_access_menu (role_id, menu_id) VALUES
-(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (1, 9), (1, 10),
-(2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 6), (2, 10),
-(3, 1), (3, 2), (3, 3), (3, 4), (3, 5), (3, 6), (3, 10);
+(1, 1), (1, 2), (1, 3), (1, 4), (1, 5), (1, 6), (1, 7), (1, 8), (1, 9),
+(2, 1), (2, 2), (2, 3), (2, 4), (2, 5), (2, 9),
+(3, 1), (3, 2), (3, 3), (3, 4), (3, 5), (3, 9);
 
 INSERT INTO projects (id, division_id, name, description, status, start_date, end_date, created_by) VALUES
 (1, 1, 'Redesign Portal Karyawan Internal', 'Pembaruan antarmuka portal internal karyawan untuk akses lintas divisi.', 'selesai', '2026-10-01', '2026-11-10', 2),
