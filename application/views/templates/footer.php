@@ -41,8 +41,8 @@
               text: msg,
               icon: 'warning',
               showCancelButton: true,
-              confirmButtonColor: '#f5365c',
-              cancelButtonColor: '#8898aa',
+              confirmButtonColor: '#111111',
+              cancelButtonColor: '#71717a',
               confirmButtonText: 'Ya, Hapus!',
               cancelButtonText: 'Batal'
             }).then(function (result) {

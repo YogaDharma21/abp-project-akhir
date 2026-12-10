@@ -9,14 +9,18 @@ class Profile extends CI_Controller {
   }
 
   public function index() {
-    $user_id = $this->session->userdata('user_id');
-    $user    = $this->User_model->get_by_id($user_id);
-    $role    = $user ? $this->Role_model->get_by_id($user['role_id']) : NULL;
+    $user_id  = $this->session->userdata('user_id');
+    $user     = $this->User_model->get_by_id($user_id);
+    $role     = $user ? $this->Role_model->get_by_id($user['role_id']) : NULL;
+    $division = (!empty($user['division_id']))
+      ? $this->db->get_where('divisions', ['id' => (int) $user['division_id']])->row_array()
+      : NULL;
 
-    $data['title'] = 'Profil Saya';
-    $data['menus'] = get_user_menus();
-    $data['user']  = $user;
-    $data['role']  = $role;
+    $data['title']    = 'Profil Saya';
+    $data['menus']    = get_user_menus();
+    $data['user']     = $user;
+    $data['role']     = $role;
+    $data['division'] = $division;
 
     $this->load->view('templates/header', $data);
     $this->load->view('templates/sidebar', $data);
