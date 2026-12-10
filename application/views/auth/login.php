@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Login - CI3 RBAC Starterkit</title>
+  <title>Login - SINKRO Manajemen Proyek | PT Nusantara Digital</title>
   <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet">
   <link href="<?= base_url('assets/css/nucleo-icons.css'); ?>" rel="stylesheet">
   <link href="<?= base_url('assets/css/nucleo-svg.css'); ?>" rel="stylesheet">
@@ -15,7 +15,8 @@
       <div class="col-md-4">
         <div class="card shadow-sm">
           <div class="card-header pb-0 text-center">
-            <h4 class="font-weight-bolder mb-1">Login Starterkit RBAC</h4>
+            <p class="text-xs text-uppercase text-primary font-weight-bolder mb-1">PT Nusantara Digital</p>
+            <h4 class="font-weight-bolder mb-1">SINKRO Manajemen Proyek</h4>
             <p class="text-sm text-secondary mb-0">Masuk dengan akun Anda</p>
           </div>
           <div class="card-body">

@@ -1,8 +1,11 @@
 <aside class="sidenav bg-white navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl my-3 fixed-start ms-4" id="sidenav-main">
   <div class="sidenav-header">
-    <a class="navbar-brand m-0" href="<?= base_url('dashboard'); ?>">
+    <a class="navbar-brand m-0 d-flex align-items-center" href="<?= base_url('dashboard'); ?>">
       <img src="<?= base_url('assets/img/logo-ct-dark.png'); ?>" class="navbar-brand-img h-100" alt="logo">
-      <span class="ms-1 font-weight-bold">CI3 RBAC Argon</span>
+      <div class="ms-2 lh-1">
+        <span class="font-weight-bold text-xs d-block">PT Nusantara Digital</span>
+        <span class="text-xxs text-secondary d-block mt-1">SINKRO Manajemen Proyek</span>
+      </div>
     </a>
   </div>
   <hr class="horizontal dark mt-0">

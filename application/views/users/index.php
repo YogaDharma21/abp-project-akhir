@@ -13,6 +13,7 @@
           <tr>
             <th class="text-secondary text-xxs font-weight-bolder ps-4">Nama &amp; Email</th>
             <th class="text-secondary text-xxs font-weight-bolder">Role</th>
+            <th class="text-secondary text-xxs font-weight-bolder">Divisi</th>
             <th class="text-secondary text-xxs font-weight-bolder text-center">Status</th>
             <th class="text-secondary text-xxs font-weight-bolder text-center">Aksi</th>
           </tr>
@@ -21,10 +22,11 @@
           <?php foreach ($users as $u): ?>
           <tr>
             <td class="ps-4">
-              <h6 class="mb-0 text-sm"><?= $u['name']; ?></h6>
-              <p class="text-xs text-secondary mb-0"><?= $u['email']; ?></p>
+              <h6 class="mb-0 text-sm"><?= html_escape($u['name']); ?></h6>
+              <p class="text-xs text-secondary mb-0"><?= html_escape($u['email']); ?></p>
             </td>
-            <td><span class="badge bg-gradient-info"><?= $u['role_name']; ?></span></td>
+            <td><span class="badge bg-gradient-info"><?= html_escape($u['role_name']); ?></span></td>
+            <td><span class="text-xs font-weight-bold text-dark"><?= html_escape($u['division_name'] ?? '-'); ?></span></td>
             <td class="text-center">
               <span class="badge <?= $u['is_active'] ? 'bg-gradient-success' : 'bg-gradient-secondary'; ?>">
                 <?= $u['is_active'] ? 'Aktif' : 'Nonaktif'; ?>

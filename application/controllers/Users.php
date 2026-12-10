@@ -20,10 +20,11 @@ class Users extends CI_Controller {
   }
 
   public function create() {
-    $data['title'] = 'Tambah User Baru';
-    $data['menus'] = get_user_menus();
-    $data['roles'] = $this->Role_model->get_all();
-    $data['user']  = NULL;
+    $data['title']     = 'Tambah User Baru';
+    $data['menus']     = get_user_menus();
+    $data['roles']     = $this->Role_model->get_all();
+    $data['divisions'] = $this->User_model->get_divisions();
+    $data['user']      = NULL;
     $this->load->view('templates/header', $data);
     $this->load->view('templates/sidebar', $data);
     $this->load->view('templates/topbar', $data);
@@ -36,22 +37,25 @@ class Users extends CI_Controller {
     $this->form_validation->set_rules('email', 'Email', 'required|valid_email|is_unique[users.email]');
     $this->form_validation->set_rules('password', 'Password', 'required|min_length[6]');
     if ($this->form_validation->run() == FALSE) return $this->create();
+    $division_id = $this->input->post('division_id', TRUE);
     $this->User_model->insert([
-      'name'      => $this->input->post('name', TRUE),
-      'email'     => $this->input->post('email', TRUE),
-      'password'  => password_hash($this->input->post('password'), PASSWORD_BCRYPT),
-      'role_id'   => $this->input->post('role_id', TRUE),
-      'is_active' => $this->input->post('is_active', TRUE)
+      'name'        => $this->input->post('name', TRUE),
+      'email'       => $this->input->post('email', TRUE),
+      'password'    => password_hash($this->input->post('password'), PASSWORD_BCRYPT),
+      'role_id'     => (int) $this->input->post('role_id', TRUE),
+      'division_id' => $division_id !== '' && $division_id !== NULL ? (int) $division_id : NULL,
+      'is_active'   => (int) $this->input->post('is_active', TRUE)
     ]);
     $this->session->set_flashdata('success', 'User berhasil ditambahkan.');
     redirect('users');
   }
 
   public function edit($id) {
-    $data['title'] = 'Edit User';
-    $data['menus'] = get_user_menus();
-    $data['roles'] = $this->Role_model->get_all();
-    $data['user']  = $this->User_model->get_by_id($id);
+    $data['title']     = 'Edit User';
+    $data['menus']     = get_user_menus();
+    $data['roles']     = $this->Role_model->get_all();
+    $data['divisions'] = $this->User_model->get_divisions();
+    $data['user']      = $this->User_model->get_by_id($id);
     $this->load->view('templates/header', $data);
     $this->load->view('templates/sidebar', $data);
     $this->load->view('templates/topbar', $data);
@@ -60,11 +64,13 @@ class Users extends CI_Controller {
   }
 
   public function update($id) {
+    $division_id = $this->input->post('division_id', TRUE);
     $data = [
-      'name'      => $this->input->post('name', TRUE),
-      'email'     => $this->input->post('email', TRUE),
-      'role_id'   => $this->input->post('role_id', TRUE),
-      'is_active' => $this->input->post('is_active', TRUE)
+      'name'        => $this->input->post('name', TRUE),
+      'email'       => $this->input->post('email', TRUE),
+      'role_id'     => (int) $this->input->post('role_id', TRUE),
+      'division_id' => $division_id !== '' && $division_id !== NULL ? (int) $division_id : NULL,
+      'is_active'   => (int) $this->input->post('is_active', TRUE)
     ];
     if ($this->input->post('password')) {
       $data['password'] = password_hash($this->input->post('password'), PASSWORD_BCRYPT);

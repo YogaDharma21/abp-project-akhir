@@ -20,7 +20,18 @@
         <select name="role_id" class="form-control" required>
           <?php foreach ($roles as $r): ?>
             <option value="<?= $r['id']; ?>" <?= (($user['role_id'] ?? '') == $r['id']) ? 'selected' : ''; ?>>
-              <?= $r['role_name']; ?>
+              <?= html_escape($r['role_name']); ?>
+            </option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-control-label">Divisi</label>
+        <select name="division_id" class="form-control">
+          <option value="">-- Pilih Divisi --</option>
+          <?php foreach ($divisions as $d): ?>
+            <option value="<?= $d['id']; ?>" <?= (($user['division_id'] ?? '') == $d['id']) ? 'selected' : ''; ?>>
+              <?= html_escape($d['name']); ?>
             </option>
           <?php endforeach; ?>
         </select>
