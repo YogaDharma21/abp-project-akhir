@@ -102,5 +102,5 @@ Unattended execution from initial prompt straight to PR:
 - Bound slow commands: never let a build, test, or lint command stall indefinitely. If silent/stalled (> 5-10 min with no progress), inspect process/locks, kill only the hung PID, narrow scope or clear the lock, or halt and report.
 
 ### 6. UI, Visuals & Design System
-- For projects with user interfaces: strictly adhere to `DESIGN.md` (dark charcoal `#08090b` canvas, `#121316` cards, solid matte surfaces, tabular numbers, zero vanity fluff). Non-UI, CLI, backend, or config projects are exempt.
+- For projects with user interfaces: strictly adhere to the project's default Argon Dashboard design system (`assets/css/argon-dashboard.css`, light `#f8f9fa` canvas, `#5e72e4` primary header banner, white rounded cards, Nucleo icons). Non-UI, CLI, backend, or config projects are exempt.
 - When resolving UI changes or visual bugs (and preview/device/HTML tools apply), provide a screenshot or rendered visual preview alongside the summary.
