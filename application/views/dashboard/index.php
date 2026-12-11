@@ -146,33 +146,53 @@ foreach ($tasks as $t) {
 <div class="row g-4 mb-4">
   <div class="col-xl-3 col-sm-6">
     <div class="card shadow-sm h-100">
-      <div class="card-body p-3">
-        <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Total Proyek</p>
-        <h4 class="font-weight-bolder mb-0 text-dark"><?= $stats['total_projects']; ?></h4>
+      <div class="card-body p-3 d-flex align-items-center justify-content-between">
+        <div>
+          <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Total Proyek</p>
+          <h4 class="font-weight-bolder mb-0 text-dark"><?= $stats['total_projects']; ?></h4>
+        </div>
+        <div class="stat-icon-mono">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+        </div>
       </div>
     </div>
   </div>
   <div class="col-xl-3 col-sm-6">
     <div class="card shadow-sm h-100">
-      <div class="card-body p-3">
-        <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Tugas Aktif</p>
-        <h4 class="font-weight-bolder mb-0 text-dark"><?= $stats['active_tasks']; ?></h4>
+      <div class="card-body p-3 d-flex align-items-center justify-content-between">
+        <div>
+          <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Tugas Aktif</p>
+          <h4 class="font-weight-bolder mb-0 text-dark"><?= $stats['active_tasks']; ?></h4>
+        </div>
+        <div class="stat-icon-mono">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+        </div>
       </div>
     </div>
   </div>
   <div class="col-xl-3 col-sm-6">
     <div class="card shadow-sm h-100">
-      <div class="card-body p-3">
-        <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Tugas Selesai</p>
-        <h4 class="font-weight-bolder mb-0 text-dark"><?= $stats['completed_tasks']; ?></h4>
+      <div class="card-body p-3 d-flex align-items-center justify-content-between">
+        <div>
+          <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Tugas Selesai</p>
+          <h4 class="font-weight-bolder mb-0 text-dark"><?= $stats['completed_tasks']; ?></h4>
+        </div>
+        <div class="stat-icon-mono">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
       </div>
     </div>
   </div>
   <div class="col-xl-3 col-sm-6">
     <div class="card shadow-sm h-100">
-      <div class="card-body p-3">
-        <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Ketepatan Deadline</p>
-        <h4 class="font-weight-bolder mb-0 text-dark"><?= $stats['deadline_accuracy']; ?>%</h4>
+      <div class="card-body p-3 d-flex align-items-center justify-content-between">
+        <div>
+          <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Ketepatan Deadline</p>
+          <h4 class="font-weight-bolder mb-0 text-dark"><?= $stats['deadline_accuracy']; ?>%</h4>
+        </div>
+        <div class="stat-icon-mono">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+        </div>
       </div>
     </div>
   </div>

@@ -12,11 +12,12 @@ if (!isset($grouped_menus['Akun'])) {
 <aside class="sidenav bg-white navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl my-3 fixed-start ms-4" id="sidenav-main">
   <div class="sidenav-header">
     <a class="navbar-brand m-0 d-flex align-items-center" href="<?= base_url('dashboard'); ?>">
+      <img src="<?= base_url('assets/img/logo.svg'); ?>" alt="Nusantara Digital" style="height:24px;width:auto;">
       <span class="font-weight-bold text-sm" style="color: #111111;">Nusantara Digital</span>
     </a>
   </div>
   <hr class="horizontal dark mt-0 mb-2">
-  <div class="collapse navbar-collapse w-auto">
+  <div class="collapse navbar-collapse w-100">
     <ul class="navbar-nav">
       <?php $sec_idx = 0; ?>
       <?php foreach ($grouped_menus as $section_name => $section_menus): ?>
@@ -39,6 +40,7 @@ if (!isset($grouped_menus['Akun'])) {
           ?>
           <li class="nav-item">
             <a class="nav-link <?= $is_active ? 'active' : ''; ?>" href="<?= base_url($m['url']); ?>">
+              <span class="nav-icon-mono"><?= render_menu_icon(!empty($m['icon']) ? $m['icon'] : $m['url']); ?></span>
               <span class="nav-link-text"><?= html_escape($m['title']); ?></span>
             </a>
           </li>
@@ -46,6 +48,7 @@ if (!isset($grouped_menus['Akun'])) {
         <?php if ($section_name === 'Akun'): ?>
         <li class="nav-item">
           <a class="nav-link" href="<?= base_url('auth/logout'); ?>">
+            <span class="nav-icon-mono"><?= render_menu_icon('logout'); ?></span>
             <span class="nav-link-text">Logout</span>
           </a>
         </li>

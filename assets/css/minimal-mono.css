@@ -52,6 +52,15 @@ h1, h2, h3, h4, h5, h6,
   z-index: 0;
 }
 
+@media (min-width: 1200px) {
+  .navbar-vertical.navbar-expand-xs,
+  .sidenav {
+    width: 15.625rem !important;
+    min-width: 15.625rem !important;
+    max-width: 15.625rem !important;
+  }
+}
+
 .sidenav,
 .navbar-vertical,
 .navbar-vertical.navbar-expand-xs {
@@ -63,9 +72,13 @@ h1, h2, h3, h4, h5, h6,
 
 .sidenav .sidenav-header {
   flex: 0 0 auto;
+  padding: 1.25rem 1.25rem 1rem;
+  height: auto;
+  text-align: left;
 }
 
 .sidenav .navbar-collapse {
+  width: 100% !important;
   height: auto !important;
   flex: 1 1 auto;
   overflow-y: auto !important;
@@ -111,6 +124,13 @@ hr.horizontal.dark {
 
 .sidenav .navbar-brand {
   color: var(--mono-text);
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  justify-content: flex-start;
 }
 
 .sidenav .nav-link {
@@ -119,7 +139,32 @@ hr.horizontal.dark {
   margin: 0.125rem 0.75rem;
   padding: 0.625rem 0.875rem;
   font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
   transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-icon-mono {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.stat-icon-mono {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #111111;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .sidenav .nav-link:hover {
@@ -278,9 +323,13 @@ hr.horizontal.dark {
   font-weight: 600;
 }
 
-.form-check-input:checked {
-  background-color: var(--mono-accent) !important;
-  border-color: var(--mono-accent) !important;
+.form-check-input:checked,
+.form-check-input:checked[type=checkbox],
+.form-check-input:checked[type=radio] {
+  background-color: #111111 !important;
+  border-color: #111111 !important;
+  --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e") !important;
+  background-image: var(--bs-form-check-bg-image) !important;
 }
 
 .avatar,

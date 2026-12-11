@@ -14,36 +14,56 @@ $status_badge = [
 <div class="row g-4 mb-4">
   <div class="col-xl-3 col-sm-6">
     <div class="card shadow-sm h-100">
-      <div class="card-body p-3">
-        <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Tugas Selesai</p>
-        <h4 class="font-weight-bolder mb-0 text-dark"><?= (int) $summary['done_tasks']; ?></h4>
+      <div class="card-body p-3 d-flex align-items-center justify-content-between">
+        <div>
+          <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Tugas Selesai</p>
+          <h4 class="font-weight-bolder mb-0 text-dark"><?= (int) $summary['done_tasks']; ?></h4>
+        </div>
+        <div class="stat-icon-mono">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="col-xl-3 col-sm-6">
     <div class="card shadow-sm h-100">
-      <div class="card-body p-3">
-        <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Tepat Deadline</p>
-        <h4 class="font-weight-bolder mb-0 text-dark"><?= (int) $summary['on_time_tasks']; ?></h4>
+      <div class="card-body p-3 d-flex align-items-center justify-content-between">
+        <div>
+          <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Tepat Deadline</p>
+          <h4 class="font-weight-bolder mb-0 text-dark"><?= (int) $summary['on_time_tasks']; ?></h4>
+        </div>
+        <div class="stat-icon-mono">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="col-xl-3 col-sm-6">
     <div class="card shadow-sm h-100">
-      <div class="card-body p-3">
-        <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Lewat Deadline</p>
-        <h4 class="font-weight-bolder mb-0 text-dark"><?= (int) $summary['late_tasks']; ?></h4>
+      <div class="card-body p-3 d-flex align-items-center justify-content-between">
+        <div>
+          <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Lewat Deadline</p>
+          <h4 class="font-weight-bolder mb-0 text-dark"><?= (int) $summary['late_tasks']; ?></h4>
+        </div>
+        <div class="stat-icon-mono">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="col-xl-3 col-sm-6">
     <div class="card shadow-sm h-100">
-      <div class="card-body p-3">
-        <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Perlu Perhatian</p>
-        <h4 class="font-weight-bolder mb-0 text-dark" id="statAttentionCount"><?= (int) $summary['attention_count']; ?></h4>
+      <div class="card-body p-3 d-flex align-items-center justify-content-between">
+        <div>
+          <p class="text-xs mb-1 text-uppercase font-weight-bold text-secondary">Perlu Perhatian</p>
+          <h4 class="font-weight-bolder mb-0 text-dark" id="statAttentionCount"><?= (int) $summary['attention_count']; ?></h4>
+        </div>
+        <div class="stat-icon-mono">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
       </div>
     </div>
   </div>

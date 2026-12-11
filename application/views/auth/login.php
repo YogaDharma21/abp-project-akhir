@@ -16,6 +16,9 @@
       <div class="col-md-4">
         <div class="card">
           <div class="card-header pb-0 pt-4 text-center border-0">
+            <div class="mb-2">
+              <img src="<?= base_url('assets/img/logo.svg'); ?>" alt="Nusantara Digital" style="height:30px;width:auto;">
+            </div>
             <p class="text-xs text-uppercase font-weight-bolder mb-1" style="color: #6b7280; letter-spacing: 0.08em;">Nusantara Digital</p>
             <h4 class="font-weight-bolder mb-1" style="color: #111111;">Login</h4>
             <p class="text-sm text-secondary mb-0">Masuk dengan akun Anda</p>
