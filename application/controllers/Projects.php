@@ -106,21 +106,7 @@ class Projects extends CI_Controller {
   }
 
   public function map($project_id = NULL) {
-    list($project, $all_projects) = $this->_resolve_active_project($project_id);
-    $resolved_id = (int) $project['id'];
-
-    $data['title']          = 'Map Timeline - ' . $project['name'];
-    $data['menus']          = get_user_menus();
-    $data['project']        = $project;
-    $data['all_projects']   = $all_projects;
-    $data['tasks']          = $this->Task_model->get_by_project($resolved_id);
-    $data['division_cards'] = $this->Task_model->get_division_summary_cards();
-
-    $this->load->view('templates/header', $data);
-    $this->load->view('templates/sidebar', $data);
-    $this->load->view('templates/topbar', $data);
-    $this->load->view('projects/map', $data);
-    $this->load->view('templates/footer');
+    redirect('dashboard' . ($project_id ? '?project_id=' . (int) $project_id : ''));
   }
 
   private function _resolve_active_project($project_id = NULL) {

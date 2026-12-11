@@ -62,8 +62,6 @@ $now_ts      = time();
         <?php endforeach; ?>
       </select>
       <?php endif; ?>
-      <a href="<?= base_url('projects'); ?>" class="btn btn-sm btn-outline-secondary mb-0">Daftar Proyek</a>
-      <a href="<?= base_url('projects/map/' . (int) $project['id']); ?>" class="btn btn-sm btn-outline-dark mb-0">Map Timeline</a>
       <?php if ($manager): ?>
       <button type="button" class="btn btn-sm btn-dark mb-0" id="btnAddTask">
         + Tambah Tugas
@@ -135,9 +133,9 @@ $now_ts      = time();
               <?php endif; ?>
             </div>
 
+            <?php if ($manager): ?>
             <div class="pt-2 border-top d-flex justify-content-between align-items-center gap-2">
               <div class="d-flex gap-1">
-                <?php if ($manager): ?>
                 <button type="button"
                         class="btn btn-xs btn-outline-dark mb-0 btn-edit-task"
                         data-id="<?= (int) $t['id']; ?>"
@@ -155,24 +153,9 @@ $now_ts      = time();
                    class="btn btn-xs btn-outline-secondary mb-0 btn-delete">
                   Hapus
                 </a>
-                <?php endif; ?>
-              </div>
-
-              <div class="d-flex gap-1 ms-auto">
-                <button type="button"
-                        class="btn btn-xs btn-outline-secondary mb-0 btn-move-prev"
-                        title="Geser ke kiri"
-                        <?= ($can_move && $col_idx > 0) ? '' : 'disabled'; ?>>
-                  &larr;
-                </button>
-                <button type="button"
-                        class="btn btn-xs btn-outline-dark mb-0 btn-move-next"
-                        title="Geser ke kanan"
-                        <?= ($can_move && $col_idx < 3) ? '' : 'disabled'; ?>>
-                  &rarr;
-                </button>
               </div>
             </div>
+            <?php endif; ?>
           </div>
         </div>
         <?php endforeach; ?>
@@ -282,12 +265,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function updateCardState(card, newStatus) {
     card.setAttribute('data-status', newStatus);
-    var idx     = statusOrder.indexOf(newStatus);
-    var canMove = card.getAttribute('data-can-move') === '1';
-    var prevBtn = card.querySelector('.btn-move-prev');
-    var nextBtn = card.querySelector('.btn-move-next');
-    if (prevBtn) prevBtn.disabled = !(canMove && idx > 0);
-    if (nextBtn) nextBtn.disabled = !(canMove && idx < statusOrder.length - 1);
 
     var dueBadge = card.querySelector('.task-due-badge');
     if (dueBadge) {
@@ -349,22 +326,6 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   document.querySelectorAll('.kanban-card').forEach(function (card) {
-    var prevBtn = card.querySelector('.btn-move-prev');
-    var nextBtn = card.querySelector('.btn-move-next');
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', function () {
-        var idx = statusOrder.indexOf(card.getAttribute('data-status'));
-        if (idx > 0) moveTask(card, statusOrder[idx - 1]);
-      });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener('click', function () {
-        var idx = statusOrder.indexOf(card.getAttribute('data-status'));
-        if (idx >= 0 && idx < statusOrder.length - 1) moveTask(card, statusOrder[idx + 1]);
-      });
-    }
-
     card.addEventListener('dragstart', function (e) {
       if (card.getAttribute('data-can-move') !== '1') {
         e.preventDefault();
@@ -408,6 +369,9 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   var modalEl = document.getElementById('taskModal');
+  if (modalEl && modalEl.parentElement !== document.body) {
+    document.body.appendChild(modalEl);
+  }
   if (modalEl && typeof bootstrap !== 'undefined') {
     var taskModal    = new bootstrap.Modal(modalEl);
     var taskForm     = document.getElementById('taskForm');

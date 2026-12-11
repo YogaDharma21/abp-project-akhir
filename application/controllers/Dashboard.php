@@ -5,6 +5,7 @@ class Dashboard extends CI_Controller {
   public function __construct() {
     parent::__construct();
     check_access();
+    $this->load->model(['Project_model', 'Task_model']);
   }
 
   public function index() {
@@ -29,20 +30,33 @@ class Dashboard extends CI_Controller {
       'deadline_accuracy' => $evaluated > 0 ? round(($on_time / $evaluated) * 100, 1) : 100
     ];
 
-    $data['active_projects'] = $this->db->select("
-        p.id, p.name, p.status, p.start_date, p.end_date,
-        d.name AS division_name,
-        COUNT(t.id) AS total_tasks,
-        SUM(CASE WHEN t.status = 'done' THEN 1 ELSE 0 END) AS done_tasks
-      ", FALSE)
-      ->from('projects p')
-      ->join('divisions d', 'p.division_id = d.id', 'left')
-      ->join('tasks t', 't.project_id = p.id', 'left')
-      ->where('p.status !=', 'selesai')
-      ->group_by(['p.id', 'p.name', 'p.status', 'p.start_date', 'p.end_date', 'd.name'])
-      ->order_by("FIELD(p.status, 'proses', 'belum_mulai')", '', FALSE)
-      ->order_by('p.end_date', 'ASC')
-      ->get()->result_array();
+    $all_projects     = $this->Project_model->get_all();
+    $selected_project = NULL;
+
+    if (!empty($all_projects)) {
+      $raw_pid = $this->input->get('project_id', TRUE);
+      $pid     = ($raw_pid !== NULL && $raw_pid !== '') ? (int) $raw_pid : 0;
+
+      if ($pid > 0) {
+        $selected_project = $this->Project_model->get_by_id($pid);
+      }
+      if (!$selected_project) {
+        $saved_id = (int) $this->session->userdata('active_project_id');
+        if ($saved_id > 0) {
+          $selected_project = $this->Project_model->get_by_id($saved_id);
+        }
+      }
+      if (!$selected_project) {
+        $selected_project = $all_projects[0];
+      }
+
+      $this->session->set_userdata('active_project_id', (int) $selected_project['id']);
+    }
+
+    $data['all_projects']     = $all_projects;
+    $data['selected_project'] = $selected_project;
+    $data['tasks']            = $selected_project ? $this->Task_model->get_by_project((int) $selected_project['id']) : [];
+    $data['division_cards']   = $this->Task_model->get_division_summary_cards();
 
     $this->load->view('templates/header', $data);
     $this->load->view('templates/sidebar', $data);
