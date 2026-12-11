@@ -8,6 +8,12 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.modal').forEach(function (modalEl) {
+        if (modalEl.parentElement !== document.body) {
+          document.body.appendChild(modalEl);
+        }
+      });
+
       <?php if ($this->session->flashdata('success')): ?>
       if (typeof Swal !== 'undefined') {
         Swal.fire({

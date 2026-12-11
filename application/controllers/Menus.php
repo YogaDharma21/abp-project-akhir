@@ -27,9 +27,11 @@ class Menus extends CI_Controller {
   public function store() {
     $this->form_validation->set_rules('title', 'Nama Menu', 'required|trim|max_length[50]');
     $this->form_validation->set_rules('url', 'Segmen URL', 'required|trim|max_length[50]|regex_match[/^[a-z0-9_\/-]+$/i]');
+    $this->form_validation->set_rules('section', 'Bagian Sidebar', 'required|in_list[Proyek,Tim & Kinerja,Administrasi,Akun]');
 
     if ($this->form_validation->run() == FALSE) {
-      return $this->index();
+      $this->session->set_flashdata('error', trim(strip_tags(validation_errors(' ', ' '))));
+      redirect('menus');
     }
 
     $url     = strtolower(trim((string) $this->input->post('url', TRUE), '/'));
@@ -38,6 +40,7 @@ class Menus extends CI_Controller {
       'title'     => $this->input->post('title', TRUE),
       'url'       => $url,
       'icon'      => $icon !== '' ? $icon : '',
+      'section'   => $this->input->post('section', TRUE),
       'is_active' => $this->input->post('is_active', TRUE) ? 1 : 0
     ]);
 
@@ -58,9 +61,11 @@ class Menus extends CI_Controller {
 
     $this->form_validation->set_rules('title', 'Nama Menu', 'required|trim|max_length[50]');
     $this->form_validation->set_rules('url', 'Segmen URL', 'required|trim|max_length[50]|regex_match[/^[a-z0-9_\/-]+$/i]');
+    $this->form_validation->set_rules('section', 'Bagian Sidebar', 'required|in_list[Proyek,Tim & Kinerja,Administrasi,Akun]');
 
     if ($this->form_validation->run() == FALSE) {
-      return $this->index($id);
+      $this->session->set_flashdata('error', trim(strip_tags(validation_errors(' ', ' '))));
+      redirect('menus');
     }
 
     $url  = strtolower(trim((string) $this->input->post('url', TRUE), '/'));
@@ -70,6 +75,7 @@ class Menus extends CI_Controller {
       'title'     => $this->input->post('title', TRUE),
       'url'       => $url,
       'icon'      => $icon !== '' ? $icon : '',
+      'section'   => $this->input->post('section', TRUE),
       'is_active' => $this->input->post('is_active', TRUE) ? 1 : 0
     ]);
 

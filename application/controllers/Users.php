@@ -9,9 +9,11 @@ class Users extends CI_Controller {
   }
 
   public function index() {
-    $data['title'] = 'Manajemen User';
-    $data['menus'] = get_user_menus();
-    $data['users'] = $this->User_model->get_all();
+    $data['title']     = 'Manajemen User';
+    $data['menus']     = get_user_menus();
+    $data['users']     = $this->User_model->get_all();
+    $data['roles']     = $this->Role_model->get_all();
+    $data['divisions'] = $this->User_model->get_divisions();
     $this->load->view('templates/header', $data);
     $this->load->view('templates/sidebar', $data);
     $this->load->view('templates/topbar', $data);
@@ -33,17 +35,28 @@ class Users extends CI_Controller {
   }
 
   public function store() {
-    $this->form_validation->set_rules('name', 'Nama', 'required');
-    $this->form_validation->set_rules('email', 'Email', 'required|valid_email|is_unique[users.email]');
+    $this->form_validation->set_rules('name', 'Nama', 'required|trim|max_length[100]');
+    $this->form_validation->set_rules('email', 'Email', 'required|trim|valid_email|is_unique[users.email]');
     $this->form_validation->set_rules('password', 'Password', 'required|min_length[6]');
-    if ($this->form_validation->run() == FALSE) return $this->create();
+    $this->form_validation->set_rules('role_id', 'Role', 'required|integer|greater_than[0]');
+    if ($this->form_validation->run() == FALSE) {
+      $this->session->set_flashdata('error', trim(strip_tags(validation_errors(' ', ' '))));
+      redirect('users');
+    }
+
+    $role_id = (int) $this->input->post('role_id', TRUE);
+    if (!$this->Role_model->get_by_id($role_id)) {
+      $this->session->set_flashdata('error', 'Role tidak valid.');
+      redirect('users');
+    }
+
     $this->User_model->insert([
       'name'        => $this->input->post('name', TRUE),
-      'email'       => $this->input->post('email', TRUE),
+      'email'       => strtolower(trim((string) $this->input->post('email', TRUE))),
       'password'    => password_hash($this->input->post('password'), PASSWORD_BCRYPT),
-      'role_id'     => (int) $this->input->post('role_id', TRUE),
+      'role_id'     => $role_id,
       'division_id' => $this->_resolve_division_id($this->input->post('division_id', TRUE)),
-      'is_active'   => (int) $this->input->post('is_active', TRUE)
+      'is_active'   => $this->input->post('is_active', TRUE) ? 1 : 0
     ]);
     $this->session->set_flashdata('success', 'User berhasil ditambahkan.');
     redirect('users');
@@ -63,14 +76,46 @@ class Users extends CI_Controller {
   }
 
   public function update($id) {
+    $id   = (int) $id;
+    $user = $this->User_model->get_by_id($id);
+    if (!$user) {
+      $this->session->set_flashdata('error', 'User tidak ditemukan.');
+      redirect('users');
+    }
+
+    $this->form_validation->set_rules('name', 'Nama', 'required|trim|max_length[100]');
+    $this->form_validation->set_rules('email', 'Email', 'required|trim|valid_email');
+    $this->form_validation->set_rules('role_id', 'Role', 'required|integer|greater_than[0]');
+    if ((string) $this->input->post('password') !== '') {
+      $this->form_validation->set_rules('password', 'Password', 'min_length[6]');
+    }
+
+    if ($this->form_validation->run() == FALSE) {
+      $this->session->set_flashdata('error', trim(strip_tags(validation_errors(' ', ' '))));
+      redirect('users');
+    }
+
+    $email = strtolower(trim((string) $this->input->post('email', TRUE)));
+    $dup   = $this->db->where('email', $email)->where('id !=', $id)->get('users')->row_array();
+    if ($dup) {
+      $this->session->set_flashdata('error', 'Email sudah digunakan oleh user lain.');
+      redirect('users');
+    }
+
+    $role_id = (int) $this->input->post('role_id', TRUE);
+    if (!$this->Role_model->get_by_id($role_id)) {
+      $this->session->set_flashdata('error', 'Role tidak valid.');
+      redirect('users');
+    }
+
     $data = [
       'name'        => $this->input->post('name', TRUE),
-      'email'       => $this->input->post('email', TRUE),
-      'role_id'     => (int) $this->input->post('role_id', TRUE),
+      'email'       => $email,
+      'role_id'     => $role_id,
       'division_id' => $this->_resolve_division_id($this->input->post('division_id', TRUE)),
-      'is_active'   => (int) $this->input->post('is_active', TRUE)
+      'is_active'   => $this->input->post('is_active', TRUE) ? 1 : 0
     ];
-    if ($this->input->post('password')) {
+    if ((string) $this->input->post('password') !== '') {
       $data['password'] = password_hash($this->input->post('password'), PASSWORD_BCRYPT);
     }
     $this->User_model->update($id, $data);
