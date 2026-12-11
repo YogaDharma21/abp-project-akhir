@@ -74,7 +74,7 @@ CREATE TABLE tasks (
   depends_on_task_id INT NULL,
   title VARCHAR(150) NOT NULL,
   description TEXT NULL,
-  status ENUM('backlog','todo','in_progress','done') NOT NULL DEFAULT 'backlog',
+  status ENUM('todo','in_progress','done') NOT NULL DEFAULT 'todo',
   start_at DATETIME,
   due_date DATETIME,
   completed_at DATETIME NULL,
@@ -132,9 +132,9 @@ INSERT INTO tasks (id, project_id, assigned_to, depends_on_task_id, title, descr
 (4, 2, 5, NULL, 'Skema Database & Endpoint Auth', 'Rancang tabel log presensi dan token autentikasi layanan internal.', 'done', '2026-11-15 09:00:00', '2026-11-25 17:00:00', '2026-11-24 16:45:00', 1),
 (5, 2, 3, 4, 'Sinkronisasi Log Mesin Presensi', 'Bangun worker penarik data absensi harian dan validasi duplikasi.', 'in_progress', '2026-11-26 09:00:00', '2026-12-05 17:00:00', NULL, 1),
 (6, 2, 3, 5, 'Kalkulasi Lembur & Potongan', 'Hitung jam lembur serta keterlambatan sesuai aturan HR perusahaan.', 'todo', '2026-12-06 09:00:00', '2026-12-08 17:00:00', NULL, 1),
-(7, 2, 2, 6, 'Pengujian End-to-End Payroll', 'Verifikasi hasil rekap payroll bersama tim finance sebelum rilis produksi.', 'backlog', '2026-12-16 09:00:00', '2026-12-26 17:00:00', NULL, 1),
+(7, 2, 2, 6, 'Pengujian End-to-End Payroll', 'Verifikasi hasil rekap payroll bersama tim finance sebelum rilis produksi.', 'todo', '2026-12-16 09:00:00', '2026-12-26 17:00:00', NULL, 1),
 (8, 3, 4, NULL, 'Produksi Aset Visual Promosi', 'Buat key visual, banner web, dan materi presentasi peluncuran Q4.', 'done', '2026-11-20 09:00:00', '2026-11-30 17:00:00', '2026-11-29 11:00:00', 1),
 (9, 3, 6, 8, 'Distribusi Konten Media Sosial', 'Jadwalkan publikasi harian dan monitor interaksi audiens.', 'in_progress', '2026-12-01 09:00:00', '2026-12-18 17:00:00', NULL, 1),
 (10, 3, 6, 9, 'Evaluasi Metrik Konversi Q4', 'Susun laporan CTR, leads masuk, dan efektivitas kanal promosi.', 'todo', '2026-12-19 09:00:00', '2026-12-28 17:00:00', NULL, 1),
-(11, 4, 5, NULL, 'Perancangan Query Agregasi KPI', 'Optimasi query ringkasan performa tugas per divisi dan individu.', 'backlog', '2026-12-20 09:00:00', '2027-01-05 17:00:00', NULL, 1),
-(12, 4, 3, 11, 'Ekspor Laporan PDF & Excel', 'Implementasi generator dokumen evaluasi bulanan siap unduh.', 'backlog', '2027-01-06 09:00:00', '2027-01-25 17:00:00', NULL, 2);
+(11, 4, 5, NULL, 'Perancangan Query Agregasi KPI', 'Optimasi query ringkasan performa tugas per divisi dan individu.', 'todo', '2026-12-20 09:00:00', '2027-01-05 17:00:00', NULL, 1),
+(12, 4, 3, 11, 'Ekspor Laporan PDF & Excel', 'Implementasi generator dokumen evaluasi bulanan siap unduh.', 'todo', '2027-01-06 09:00:00', '2027-01-25 17:00:00', NULL, 2);

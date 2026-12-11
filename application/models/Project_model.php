@@ -7,7 +7,7 @@ class Project_model extends CI_Model {
         p.id, p.division_id, p.name, p.description, p.status, p.start_date, p.end_date, p.created_by, p.created_at,
         d.name AS division_name,
         COUNT(t.id) AS total_tasks,
-        SUM(CASE WHEN t.status IN ('backlog', 'todo') THEN 1 ELSE 0 END) AS not_done_count,
+        SUM(CASE WHEN t.status = 'todo' THEN 1 ELSE 0 END) AS not_done_count,
         SUM(CASE WHEN t.status = 'in_progress' THEN 1 ELSE 0 END) AS in_progress_count,
         SUM(CASE WHEN t.status = 'done' THEN 1 ELSE 0 END) AS done_count
       ", FALSE)

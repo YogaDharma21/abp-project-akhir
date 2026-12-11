@@ -33,7 +33,7 @@ class Task_model extends CI_Model {
   }
 
   public function move_status($id, $status) {
-    $allowed = ['backlog', 'todo', 'in_progress', 'done'];
+    $allowed = ['todo', 'in_progress', 'done'];
     if (!in_array($status, $allowed, TRUE)) {
       return FALSE;
     }
@@ -59,7 +59,7 @@ class Task_model extends CI_Model {
 
     $this->db->select("
         d.id,
-        SUM(CASE WHEN t.status IN ('backlog', 'todo') THEN 1 ELSE 0 END) AS not_done_count,
+        SUM(CASE WHEN t.status = 'todo' THEN 1 ELSE 0 END) AS not_done_count,
         SUM(CASE WHEN t.status = 'in_progress' THEN 1 ELSE 0 END) AS in_progress_count,
         SUM(CASE WHEN t.status = 'done' THEN 1 ELSE 0 END) AS done_count,
         COUNT(t.id) AS total_count

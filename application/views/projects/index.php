@@ -93,9 +93,8 @@ $status_map = [
             <span class="badge bg-dark text-white">Selesai: <?= $done; ?></span>
           </div>
 
-          <div class="mt-auto pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <a href="<?= base_url('projects/board/' . (int) $p['id']); ?>" class="btn btn-xs btn-dark mb-0">Kanban Board</a>
-            <?php if ($manager): ?>
+          <?php if ($manager): ?>
+          <div class="mt-auto pt-3 border-top d-flex flex-wrap justify-content-end align-items-center gap-2">
             <div class="d-flex gap-2">
               <button type="button"
                       class="btn btn-xs btn-outline-dark mb-0 btn-edit-project"
@@ -110,8 +109,8 @@ $status_map = [
               </button>
               <a href="<?= base_url('projects/delete/' . (int) $p['id']); ?>" data-confirm="Hapus proyek <?= $esc($p['name']); ?> beserta seluruh tugasnya?" class="btn btn-xs btn-outline-secondary mb-0 btn-delete">Hapus</a>
             </div>
-            <?php endif; ?>
           </div>
+          <?php endif; ?>
         </div>
       </div>
     </div>

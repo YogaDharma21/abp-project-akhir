@@ -79,7 +79,6 @@ class Projects extends CI_Controller {
 
     $raw_tasks = $this->Task_model->get_by_project($resolved_id);
     $grouped   = [
-      'backlog'     => [],
       'todo'        => [],
       'in_progress' => [],
       'done'        => []
@@ -214,7 +213,7 @@ class Projects extends CI_Controller {
       return;
     }
 
-    $allowed = ['backlog', 'todo', 'in_progress', 'done'];
+    $allowed = ['todo', 'in_progress', 'done'];
     if (!in_array($status, $allowed, TRUE)) {
       $this->_json_response(400, ['ok' => FALSE, 'message' => 'Status tidak valid']);
       return;
@@ -233,7 +232,7 @@ class Projects extends CI_Controller {
 
   private function _validate_task_input($project_id, $task_id = NULL) {
     $this->form_validation->set_rules('title', 'Judul Tugas', 'required|trim|max_length[150]');
-    $this->form_validation->set_rules('status', 'Status', 'required|in_list[backlog,todo,in_progress,done]');
+    $this->form_validation->set_rules('status', 'Status', 'required|in_list[todo,in_progress,done]');
     $this->form_validation->set_rules('description', 'Deskripsi', 'trim');
 
     if ($this->form_validation->run() == FALSE) {

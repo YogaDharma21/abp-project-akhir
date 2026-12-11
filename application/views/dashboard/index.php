@@ -350,8 +350,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var statusColors = {
     done: '#111111',
     in_progress: '#3f3f46',
-    todo: '#71717a',
-    backlog: '#d4d4d8'
+    todo: '#71717a'
   };
 
   function parseDateMs(str, fallbackMs) {

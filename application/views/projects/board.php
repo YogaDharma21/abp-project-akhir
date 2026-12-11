@@ -6,7 +6,6 @@ $manager         = is_manager();
 $current_user_id = (int) $this->session->userdata('user_id');
 
 $columns = [
-  'backlog'     => ['label' => 'Backlog',     'badge' => 'bg-light text-dark border'],
   'todo'        => ['label' => 'To Do',       'badge' => 'bg-light text-dark border'],
   'in_progress' => ['label' => 'In Progress', 'badge' => 'bg-light text-dark border'],
   'done'        => ['label' => 'Done',        'badge' => 'bg-dark text-white']
@@ -76,7 +75,7 @@ $now_ts      = time();
     $col       = $columns[$col_key];
     $col_items = $tasks[$col_key] ?? [];
   ?>
-  <div class="col-xl-3 col-md-6">
+  <div class="col-lg-4 col-md-6">
     <div class="card shadow-sm h-100 kanban-column" data-status="<?= $esc($col_key); ?>">
       <div class="card-header bg-transparent pb-2 d-flex justify-content-between align-items-center">
         <h6 class="font-weight-bolder mb-0 text-sm"><?= $esc($col['label']); ?></h6>
@@ -183,7 +182,6 @@ $now_ts      = time();
             <div class="col-md-4">
               <label class="form-control-label">Status</label>
               <select name="status" id="taskStatus" class="form-select" required>
-                <option value="backlog">Backlog</option>
                 <option value="todo">To Do</option>
                 <option value="in_progress">In Progress</option>
                 <option value="done">Done</option>
@@ -235,7 +233,7 @@ $now_ts      = time();
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  var statusOrder = ['backlog', 'todo', 'in_progress', 'done'];
+  var statusOrder = ['todo', 'in_progress', 'done'];
   var moveUrl     = <?= json_encode(base_url('projects/move_task')); ?>;
   var storeUrl    = <?= json_encode(base_url('projects/store_task/' . (int) $project['id'])); ?>;
   var updateBase  = <?= json_encode(base_url('projects/update_task/')); ?>;
@@ -400,7 +398,7 @@ document.addEventListener('DOMContentLoaded', function () {
         modalLabel.textContent = 'Tambah Tugas Baru';
         submitBtn.textContent  = 'Simpan Tugas';
         titleInput.value       = '';
-        statusSelect.value     = 'backlog';
+        statusSelect.value     = 'todo';
         assignSelect.value     = '';
         depSelect.value        = '';
         startInput.value       = '';
@@ -418,7 +416,7 @@ document.addEventListener('DOMContentLoaded', function () {
         modalLabel.textContent = 'Edit Tugas';
         submitBtn.textContent  = 'Perbarui Tugas';
         titleInput.value       = btn.getAttribute('data-title') || '';
-        statusSelect.value     = btn.getAttribute('data-status') || 'backlog';
+        statusSelect.value     = btn.getAttribute('data-status') || 'todo';
         assignSelect.value     = (btn.getAttribute('data-assigned-to') && btn.getAttribute('data-assigned-to') !== '0')
           ? btn.getAttribute('data-assigned-to')
           : '';
