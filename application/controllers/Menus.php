@@ -35,7 +35,7 @@ class Menus extends CI_Controller {
     }
 
     $url     = strtolower(trim((string) $this->input->post('url', TRUE), '/'));
-    $icon    = trim((string) $this->input->post('icon', TRUE));
+    $icon    = preg_replace('/[^a-z0-9-]/i', '', trim((string) $this->input->post('icon', TRUE)));
     $menu_id = $this->Menu_model->insert([
       'title'     => $this->input->post('title', TRUE),
       'url'       => $url,
@@ -69,7 +69,7 @@ class Menus extends CI_Controller {
     }
 
     $url  = strtolower(trim((string) $this->input->post('url', TRUE), '/'));
-    $icon = trim((string) $this->input->post('icon', TRUE));
+    $icon = preg_replace('/[^a-z0-9-]/i', '', trim((string) $this->input->post('icon', TRUE)));
 
     $this->Menu_model->update($id, [
       'title'     => $this->input->post('title', TRUE),

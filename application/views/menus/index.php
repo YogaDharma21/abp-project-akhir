@@ -38,7 +38,10 @@ $sections = ['Proyek', 'Tim & Kinerja', 'Administrasi', 'Akun'];
               ?>
               <tr>
                 <td class="ps-4">
-                  <span class="text-sm font-weight-bold text-dark"><?= $esc($m['title']); ?></span>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="nav-icon-mono text-dark"><?= render_menu_icon(!empty($m['icon']) ? $m['icon'] : $m['url']); ?></span>
+                    <span class="text-sm font-weight-bold text-dark"><?= $esc($m['title']); ?></span>
+                  </div>
                 </td>
                 <td class="text-sm text-secondary">/<?= $esc($m['url']); ?></td>
                 <td>
@@ -71,6 +74,7 @@ $sections = ['Proyek', 'Tim & Kinerja', 'Administrasi', 'Akun'];
                           data-id="<?= $mid; ?>"
                           data-title="<?= $esc($m['title']); ?>"
                           data-url="<?= $esc($m['url']); ?>"
+                          data-icon="<?= $esc($m['icon'] ?? ''); ?>"
                           data-section="<?= $esc($section); ?>"
                           data-is-active="<?= (int) $m['is_active']; ?>"
                           data-roles="<?= $esc(implode(',', $role_ids)); ?>">
@@ -106,7 +110,7 @@ $sections = ['Proyek', 'Tim & Kinerja', 'Administrasi', 'Akun'];
             <input type="text" name="url" id="menuUrl" class="form-control" maxlength="50" placeholder="contoh: projects/board" required>
           </div>
           <div class="row g-3 mb-3">
-            <div class="col-md-6">
+            <div class="col-md-4">
               <label class="form-control-label">Bagian Sidebar</label>
               <select name="section" id="menuSection" class="form-select" required>
                 <?php foreach ($sections as $sec): ?>
@@ -114,7 +118,23 @@ $sections = ['Proyek', 'Tim & Kinerja', 'Administrasi', 'Akun'];
                 <?php endforeach; ?>
               </select>
             </div>
-            <div class="col-md-6">
+            <div class="col-md-4">
+              <label class="form-control-label">Ikon Menu</label>
+              <select name="icon" id="menuIcon" class="form-select">
+                <option value="">Otomatis (URL)</option>
+                <option value="layout">Dashboard</option>
+                <option value="folder">Proyek</option>
+                <option value="kanban">Kanban</option>
+                <option value="teams">Tim &amp; Divisi</option>
+                <option value="chart">Evaluasi</option>
+                <option value="shield">Role</option>
+                <option value="user-cog">Pengguna</option>
+                <option value="list">Daftar Menu</option>
+                <option value="user">Profil</option>
+                <option value="grid">Umum</option>
+              </select>
+            </div>
+            <div class="col-md-4">
               <label class="form-control-label">Status Menu</label>
               <select name="is_active" id="menuActive" class="form-select">
                 <option value="1">Aktif</option>
@@ -163,6 +183,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var submitBtn    = document.getElementById('menuSubmitBtn');
   var titleInput   = document.getElementById('menuTitle');
   var urlInput     = document.getElementById('menuUrl');
+  var iconInput    = document.getElementById('menuIcon');
   var sectionInput = document.getElementById('menuSection');
   var activeInput  = document.getElementById('menuActive');
   var roleChecks   = document.querySelectorAll('.menu-role-check');
@@ -194,6 +215,7 @@ document.addEventListener('DOMContentLoaded', function () {
       submitBtn.textContent  = 'Simpan Menu';
       titleInput.value       = '';
       urlInput.value         = '';
+      iconInput.value        = '';
       sectionInput.value     = 'Proyek';
       activeInput.value      = '1';
       applyRoles(['1'], false);
@@ -213,6 +235,7 @@ document.addEventListener('DOMContentLoaded', function () {
       submitBtn.textContent  = 'Perbarui Menu';
       titleInput.value       = btn.getAttribute('data-title') || '';
       urlInput.value         = urlVal;
+      iconInput.value        = btn.getAttribute('data-icon') || '';
       sectionInput.value     = btn.getAttribute('data-section') || 'Proyek';
       activeInput.value      = btn.getAttribute('data-is-active') || '1';
       applyRoles(rolesStr ? rolesStr.split(',') : [], isCore);
@@ -230,6 +253,7 @@ document.addEventListener('DOMContentLoaded', function () {
   submitBtn.textContent  = 'Perbarui Menu';
   titleInput.value       = <?= json_encode((string) $edit_menu['title']); ?>;
   urlInput.value         = <?= json_encode((string) $edit_menu['url']); ?>;
+  iconInput.value        = <?= json_encode((string) ($edit_menu['icon'] ?? '')); ?>;
   sectionInput.value     = <?= json_encode(!empty($edit_menu['section']) ? $edit_menu['section'] : 'Proyek'); ?>;
   activeInput.value      = <?= json_encode((string) $edit_menu['is_active']); ?>;
   applyRoles(<?= json_encode($edit_roles); ?>, <?= $edit_core ? 'true' : 'false'; ?>);
